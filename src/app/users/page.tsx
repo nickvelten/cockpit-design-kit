@@ -14,7 +14,7 @@ function initials(n: string) {
 
 export default function UsersPage() {
   return (
-    <AppShell title="Gebruikers" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Gebruikers" badges={BADGES} userName="Sanne Bos">
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
           <h1 className="page-title">Gebruikers</h1>

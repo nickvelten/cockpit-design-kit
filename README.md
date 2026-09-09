@@ -2,7 +2,7 @@
 
 Generieke versie van de huisstijl achter **BOXR Cockpit** en **Homan Dashboard**: sidebar op een gekleurd canvas, zwevend contentpaneel, Geist + display-font, één accentkleur. Merk en functionaliteit vul je zelf in.
 
-**Live demo:** https://cockpit-design-kit.vercel.app — dummy branding ("Acme"), dummy data. Op de pagina *Stijlgids* kun je brandkleur, canvas en radius live wisselen om te zien wat er meebeweegt.
+**Live demo:** https://cockpit-design-kit.vercel.app — in FC Twente-branding (fan-referentie, fictieve data; het clublogo is eigendom van FC Twente en zit alleen in de demo). Op de pagina *Stijlgids* kun je brandkleur, canvas en radius live wisselen om te zien wat er meebeweegt.
 
 Lees eerst [`DESIGN.md`](DESIGN.md). Dat is het document dat de stijl beschrijft en werkt ook los van de code (bijvoorbeeld als context voor een AI-assistent).
 
@@ -45,7 +45,7 @@ Handmatig in een bestaand project:
    ```
 2. Vervang `src/app/globals.css` en `src/app/layout.tsx` door de versies uit deze kit.
 3. Kopieer `src/components/app-shell.tsx`, `sidebar.tsx` en `kpi-card.tsx`. Ze verwachten `@/lib/utils` met een `cn()`-helper (shadcn init maakt die aan).
-4. Zet een wit logo op `public/logo-white.svg`.
+4. Zet je eigen logo in `public/` en verwijs ernaar in `sidebar.tsx` (er staat een generiek wit voorbeeld in `public/logo-white.svg`).
 5. Bouw een pagina:
    ```tsx
    import { AppShell } from "@/components/app-shell";

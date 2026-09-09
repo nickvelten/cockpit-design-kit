@@ -1,14 +1,14 @@
 import { AppShell } from "@/components/app-shell";
 import { BADGES, ORDERS, STATUS_STYLE } from "@/lib/dummy-data";
 
-export const metadata = { title: "Open orders" };
+export const metadata = { title: "Fanshop-orders" };
 
 export default function OrdersPage() {
   return (
-    <AppShell title="Open orders" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Fanshop-orders" badges={BADGES} userName="Sanne Bos">
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="page-title">Open orders</h1>
+          <h1 className="page-title">Fanshop-orders</h1>
           <p className="mt-2 text-sm text-muted-foreground">Tabelpatroon: uppercase koppen, tabulaire cijfers rechts, rij-hover met brand-streep.</p>
         </div>
         <button type="button" className="h-9 px-4 rounded-lg bg-brand text-white text-sm font-medium hover:opacity-90 transition-opacity">

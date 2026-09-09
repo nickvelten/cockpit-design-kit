@@ -35,7 +35,7 @@ function Block({ title, children, sub }: { title: string; sub?: string; children
 
 export default function StyleguidePage() {
   return (
-    <AppShell title="Stijlgids" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Stijlgids" badges={BADGES} userName="Sanne Bos">
       <div>
         <h1 className="page-title">Stijlgids</h1>
         <p className="mt-2 text-sm text-muted-foreground max-w-2xl">

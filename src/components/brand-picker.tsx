@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 const BRAND_KEY = "cockpit-brand";
 
 type Brand = { brand: string; radius: string; canvas: "brand" | "ink" };
-const DEFAULTS: Brand = { brand: "#4F46E5", radius: "0.875rem", canvas: "brand" };
+const DEFAULTS: Brand = { brand: "#CA0216", radius: "0.875rem", canvas: "brand" };
 
 const COLORS: { label: string; value: string }[] = [
+  { label: "FC Twente-rood", value: "#CA0216" },
   { label: "Indigo", value: "#4F46E5" },
   { label: "Blauw", value: "#0021EF" },
-  { label: "Rood", value: "#E21821" },
   { label: "Groen", value: "#0F9D6E" },
   { label: "Oranje", value: "#F26522" },
   { label: "Paars", value: "#7C3AED" },

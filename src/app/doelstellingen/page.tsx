@@ -5,7 +5,7 @@ export const metadata = { title: "Doelstellingen" };
 
 export default function GoalsPage() {
   return (
-    <AppShell title="Doelstellingen" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Doelstellingen" badges={BADGES} userName="Sanne Bos">
       <div>
         <h1 className="page-title">Doelstellingen</h1>
         <p className="mt-2 text-sm text-muted-foreground">Voortgangskaarten: één brandkleur voor de balk, de rest neutraal.</p>

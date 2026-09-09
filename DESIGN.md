@@ -3,7 +3,7 @@ name: Cockpit Shell
 description: Generiek dashboard-design (sidebar op gekleurd canvas, zwevend contentpaneel) zoals gebruikt in BOXR Cockpit en Homan Dashboard. Merk, kleuren en functionaliteit zijn vrij in te vullen.
 stack: Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · lucide-react · next/font
 colors:
-  brand: "#4F46E5"                                        # VERVANG — de enige accentkleur (demo: indigo; BOXR #0021EF, Homan #E21821)
+  brand: "#CA0216"                                        # VERVANG — de enige accentkleur (demo: FC Twente-rood; BOXR #0021EF, Homan #E21821)
   brand-soft: "color-mix(in oklch, var(--brand) 60%, white)"  # afgeleid: charts, secundaire fills
   brand-tint: "color-mix(in oklch, var(--brand) 9%, white)"   # afgeleid: badges, row-hover
   ink: "oklch(0.16 0.01 250)"           # primaire tekst + donkere sidebar-basis
@@ -45,7 +45,7 @@ Bijbehorende bestanden in deze map:
 | `src/components/kpi-card.tsx` | Voorbeeldkaart in de huisstijl. |
 | `README.md` | Stappenplan om het over te nemen en te rebranden. |
 
-Live demo met dummy branding: https://cockpit-design-kit.vercel.app
+Live demo in FC Twente-branding (fan-referentie, fictieve data): https://cockpit-design-kit.vercel.app
 
 ---
 

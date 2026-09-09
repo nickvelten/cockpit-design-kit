@@ -73,7 +73,7 @@
  * -------------------------------------------------------------------------- */
 :root {
   /* VERVANG: de enige accentkleur. Soft en tint worden afgeleid. */
-  --brand: #4F46E5;
+  --brand: #CA0216; /* FC Twente-rood (demo) */
   --brand-soft: color-mix(in oklch, var(--brand) 60%, white);
   --brand-tint: color-mix(in oklch, var(--brand) 9%, white);
 

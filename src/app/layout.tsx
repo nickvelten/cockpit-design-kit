@@ -18,8 +18,8 @@ const display = Archivo_Black({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Acme Cockpit", template: "%s · Acme Cockpit" }, // VERVANG
-  description: "Demo van de Cockpit Design Kit: sidebar op gekleurd canvas, zwevend contentpaneel.",
+  title: { default: "FC Twente Cockpit", template: "%s · FC Twente Cockpit" }, // VERVANG
+  description: "Demo van de Cockpit Design Kit in FC Twente-branding: sidebar op gekleurd canvas, zwevend contentpaneel. Fictieve data.",
 };
 
 // Sleutels in localStorage. VERVANG per app zodat twee cockpits op localhost

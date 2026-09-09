@@ -19,7 +19,7 @@ const input = "h-10 w-full rounded-lg border border-border bg-card px-3 text-sm 
 
 export default function SettingsPage() {
   return (
-    <AppShell title="Instellingen" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Instellingen" badges={BADGES} userName="Sanne Bos">
       <div>
         <h1 className="page-title">Instellingen</h1>
         <p className="mt-2 text-sm text-muted-foreground">Formulierpatroon: label links, veld rechts, één primaire knop.</p>
@@ -29,10 +29,10 @@ export default function SettingsPage() {
         <div className="p-5 space-y-5">
           <div className="section-title">Organisatie</div>
           <Field label="Naam" hint="Zichtbaar in de breadcrumb">
-            <input className={input} defaultValue="Acme B.V." />
+            <input className={input} defaultValue="FC Twente" />
           </Field>
           <Field label="E-mail voor meldingen">
-            <input className={input} type="email" defaultValue="ops@acme.nl" />
+            <input className={input} type="email" defaultValue="cockpit@voorbeeld.nl" />
           </Field>
           <Field label="Valuta">
             <select className={input} defaultValue="EUR">

@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, Search, Moon, Sun } from "lucide-react";
 import { Sidebar, type SidebarBadges } from "./sidebar";
 
-const APP_NAME = "Cockpit"; // VERVANG: verschijnt in de breadcrumb
+const APP_NAME = "FC Twente"; // VERVANG: verschijnt in de breadcrumb
 const THEME_KEY = "cockpit-theme"; // zelfde sleutel als in layout.tsx
 
 // Het platform is pas in de browser bekend. Op de server (en tijdens hydratie)

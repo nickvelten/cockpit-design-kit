@@ -1,19 +1,19 @@
 import Link from "next/link";
-import { ArrowRight, Euro, Package, Receipt, RotateCcw } from "lucide-react";
+import { ArrowRight, Ticket, IdCard, ShoppingBag, Percent } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { KpiCard } from "@/components/kpi-card";
 import { BADGES, KPIS, ORDERS, STATUS_STYLE, WEEKLY } from "@/lib/dummy-data";
 
-const ICONS = { omzet: Euro, orders: Package, aov: Receipt, retour: RotateCcw } as const;
+const ICONS = { tickets: Ticket, seizoenkaarten: IdCard, fanshop: ShoppingBag, bezetting: Percent } as const;
 
 export default function DashboardPage() {
   const max = Math.max(...WEEKLY.map((w) => w.value));
   return (
-    <AppShell title="Dashboard" badges={BADGES} userName="Nina Smit">
+    <AppShell title="Dashboard" badges={BADGES} userName="Sanne Bos">
       <div>
         <h1 className="page-title">Dashboard</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Dummy-data. Dit is de demo van de Cockpit Design Kit; verander merk en kleur op de{" "}
+          Fictieve data in FC Twente-branding. Dit is de demo van de Cockpit Design Kit; verander merk en kleur op de{" "}
           <Link href="/stijlgids" className="text-brand font-medium hover:underline">
             stijlgids
           </Link>
@@ -41,8 +41,8 @@ export default function DashboardPage() {
         <div className="bg-card rounded-xl border border-border p-5 lg:col-span-3">
           <div className="flex items-baseline justify-between">
             <div>
-              <div className="section-title">Omzet per week</div>
-              <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">€ 279k</div>
+              <div className="section-title">Fanshop-omzet per week</div>
+              <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">€ 412k</div>
             </div>
             <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">+12% t.o.v. vorige periode</span>
           </div>
@@ -64,7 +64,7 @@ export default function DashboardPage() {
 
         <div className="bg-card rounded-xl border border-border lg:col-span-2 flex flex-col">
           <div className="p-5 pb-3">
-            <div className="section-title">Recente orders</div>
+            <div className="section-title">Recente fanshop-orders</div>
           </div>
           <ul className="flex-1 divide-y divide-border">
             {ORDERS.slice(0, 5).map((o) => (
@@ -86,7 +86,7 @@ export default function DashboardPage() {
             href="/orders"
             className="px-5 py-3 text-sm text-muted-foreground hover:text-brand flex items-center justify-between border-t border-border transition-colors group"
           >
-            Alle open orders
+            Alle fanshop-orders
             <ArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>

@@ -12,7 +12,9 @@ import {
   Target,
   Package,
   ShoppingCart,
-  Repeat,
+  Ticket,
+  IdCard,
+  Wine,
   Users,
   Settings,
   Palette,
@@ -38,15 +40,17 @@ const SECTIONS: Section[] = [
     items: [
       { label: "Dashboard", href: "/", icon: LayoutDashboard },
       { label: "Doelstellingen", href: "/doelstellingen", icon: Target },
-      { label: "Open orders", href: "/orders", icon: Package, badgeKey: "openOrders" },
+      { label: "Fanshop-orders", href: "/orders", icon: Package, badgeKey: "openOrders" },
     ],
   },
   {
-    key: "ecommerce",
-    title: "E-commerce",
+    key: "commercie",
+    title: "Commercie",
     items: [
-      { label: "Sales", href: "/sales", icon: ShoppingCart },
-      { label: "Abonnementen", icon: Repeat, soon: true },
+      { label: "Ticketing", href: "/sales", icon: Ticket },
+      { label: "Seizoenkaarten", icon: IdCard, soon: true },
+      { label: "Hospitality", icon: Wine, soon: true },
+      { label: "Fanshop", icon: ShoppingCart, soon: true },
     ],
   },
   {
@@ -152,10 +156,20 @@ export function Sidebar({
 
   return (
     <aside className={wrapperClass} style={wrapperStyle}>
-      {/* Logo-blok. VERVANG: wit logo, ±24px hoog, links uitgelijnd. */}
-      <div className="flex items-start justify-between px-5 pt-6 pb-5">
-        <Link href="/" aria-label="Home" className="inline-flex items-center">
-          <Image src="/logo-white.svg" alt="Acme" width={112} height={26} className="h-6 w-auto" priority />
+      {/* Logo-blok. VERVANG: eigen logo, wit of full-colour op het canvas, ±24–40px hoog.
+          Demo: het FC Twente-clublogo (eigendom van FC Twente, hier als fan-referentie). */}
+      <div className="flex items-start justify-between px-5 pt-5 pb-5">
+        <Link href="/" aria-label="Home" className="inline-flex items-center gap-3">
+          <Image src="/fctwente-logo.svg" alt="FC Twente" width={63} height={80} className="h-11 w-auto" priority />
+          <span className="flex flex-col leading-none">
+            <span
+              className="text-[15px] font-semibold uppercase italic tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              FC Twente
+            </span>
+            <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/60">Cockpit</span>
+          </span>
         </Link>
         {mobile && onClose && (
           <button
