@@ -47,6 +47,7 @@ Bijbehorende bestanden in deze map:
 | `src/components/dropdown-menu.tsx`, `dialog.tsx`, `tabs.tsx`, `toast.tsx` | Menu, dialoog, tabs/segmented, toasts. |
 | `src/components/empty-state.tsx`, `error-state.tsx` | Lege en foutstaten. |
 | `src/components/mini-calendar.tsx` | Maandkalender / datumkiezer. |
+| `src/components/settings-client.tsx` | Instellingen: tabs links (220px), kaarten met rijen rechts. |
 | `README.md` | Stappenplan om het over te nemen en te rebranden. |
 
 Live demo in FC Twente-branding (fan-referentie, fictieve data): https://cockpit-design-kit.vercel.app
@@ -86,9 +87,6 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 │   marge 12px rondom paneel, links 0                              │
 └──────────────────────────────────────────────────────────────────┘
 ```
-
-### 2.0 Presets
-De kit kent één opt-in preset, `<html data-preset="homan">`: warme neutralen (hue 60), `.page-title` zonder italic/uppercase en kleiner, sidebar-labels zonder italic. Combineer met `data-canvas="ink"`, `--brand: #E21821` en `--radius: 0.5rem` voor de Homan-look. De BOXR-look is de standaard (brand-canvas, `0.875rem`, italic koppen). De demo-picker op `/stijlgids` schakelt hiertussen.
 
 ### 2.1 Canvas (`.page-shell`)
 - `display:flex; min-height:100dvh; position:relative`.
@@ -194,6 +192,8 @@ Fonts laden via `next/font/google` met CSS-variabelen (`--font-geist-sans`, `--f
 **Tabs en segmented** — tabs onderstreept (`border-b-2 border-brand` op actief, optionele count-pill); segmented `rounded-lg border bg-muted/50 p-0.5` met actieve `bg-card shadow-sm`.
 
 **Lege en foutstaten** — leeg: `border-dashed bg-card/60`, icoontegel `size-12 rounded-xl bg-brand-tint`, titel, één actie. Fout: `bg-red-50 border-red-200`, zelfde opbouw, actie "Opnieuw proberen". Nooit een massief rood vlak.
+
+**Instellingen** — `grid lg:grid-cols-[220px_1fr] gap-6`; links tab-knoppen `rounded-[10px] px-3 py-2 text-sm font-medium` met icoon, actief in `brand-tint text-brand`; op mobiel dezelfde knoppen als horizontale scrollrij. Rechts kaarten met een `Row`-patroon: label + waarde/hint links, control (toggle, knop, segmented) rechts, hairline tussen rijen. Toggle: `h-6 w-11 rounded-full`, aan = `bg-brand`.
 
 **Datumkiezer** — maandgrid maandag-eerst, dagen `h-8 w-8 rounded-full`, gekozen `bg-brand text-white`, vandaag `ring-1 ring-brand/60`, bereik in `brand-tint`.
 

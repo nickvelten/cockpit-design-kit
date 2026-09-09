@@ -2,7 +2,7 @@
 
 Generieke versie van de huisstijl achter **BOXR Cockpit** en **Homan Dashboard**: sidebar op een gekleurd canvas, zwevend contentpaneel, Geist + display-font, één accentkleur. Merk en functionaliteit vul je zelf in.
 
-**Live demo:** https://cockpit-design-kit.vercel.app — in FC Twente-branding (fan-referentie, fictieve data; het clublogo is eigendom van FC Twente en zit alleen in de demo). Op de pagina *Stijlgids* kun je brandkleur, canvas en radius live wisselen, of een van de presets (FC Twente, BOXR, Homan) kiezen om te zien hoe ver de stijl buigt.
+**Live demo:** https://cockpit-design-kit.vercel.app — in FC Twente-branding (fan-referentie, fictieve data; het clublogo is eigendom van FC Twente en zit alleen in de demo). Op de pagina *Stijlgids* kun je brandkleur, canvas en radius live wisselen om te zien wat er meebeweegt.
 
 | Light | Dark |
 |---|---|
@@ -21,7 +21,7 @@ De repo is zelf een draaiend Next.js 16-project. De kit zit in drie bestanden pl
 ```
 cockpit-design-kit/
 ├── DESIGN.md                        ← stijlgids: principes, anatomie, tokens, componentregels
-├── src/app/globals.css              ← KIT: tokens, light/dark, page-shell, page-panel, utilities, presets
+├── src/app/globals.css              ← KIT: tokens, light/dark, page-shell, page-panel, utilities
 ├── src/app/layout.tsx               ← KIT: fonts + thema-bootstrap
 ├── src/lib/nav.ts                   ← KIT: één navigatiebron voor sidebar én command palette
 ├── src/components/
@@ -38,7 +38,8 @@ cockpit-design-kit/
 │   ├── mini-calendar.tsx            ← KIT: maandkalender / datumkiezer
 │   ├── revenue-chart.tsx            ← demo: Recharts-staafdiagram in de tokens
 │   ├── match-card.tsx               ← demo: wedstrijdkaart + stand
-│   ├── brand-picker.tsx             ← demo: presets en live wisselen van brand/canvas/radius
+│   ├── brand-picker.tsx             ← demo: live wisselen van brand/canvas/radius
+│   ├── settings-client.tsx          ← KIT: instellingen met tabs links en kaarten rechts
 │   └── stijlgids-demos.tsx          ← demo: interactieve voorbeelden
 ├── src/app/{page,orders,login,...}  ← demo-pagina's met fictieve data
 ├── src/lib/dummy-data.ts            ← demo
@@ -120,7 +121,6 @@ Zoek op `VERVANG` in de bestanden. Kort samengevat:
 | Navigatie | `src/lib/nav.ts` → `NAV` |
 | App-naam in breadcrumb | `components/app-shell.tsx` → `APP_NAME` |
 | Basis-fontgrootte | `globals.css` → `html { font-size }` |
-| Warme neutralen + rustige koppen (Homan-stijl) | `<html data-preset="homan">` in `layout.tsx` |
 
 Alles daarbuiten is de stijl zelf. Laat dat zoveel mogelijk staan.
 
@@ -134,4 +134,4 @@ Elke push naar `main` deployt automatisch naar de live demo via Vercel. Preview-
 
 - `npm run registry` bouwt `public/r/cockpit-shell.json` opnieuw (gebeurt ook bij `npm run build`).
 - `npm run screenshots` ververst de afbeeldingen in `docs/` (verwacht een dev server op poort 3456; zet `BASE=https://…` voor de live versie).
-- `?theme=dark` en `?preset=homan` in de URL forceren thema en preset, handig voor screenshots.
+- `?theme=dark` in de URL forceert het donkere thema, handig voor screenshots.

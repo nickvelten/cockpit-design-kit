@@ -44,7 +44,7 @@ console.log(`Starter maken: "${NAME}" met brandkleur ${BRAND}\n`);
 
 // 1. Demo weg
 for (const d of ["orders", "doelstellingen", "users", "sales", "settings", "stijlgids", "login"]) remove(`src/app/${d}`);
-for (const f of ["brand-picker.tsx", "match-card.tsx", "revenue-chart.tsx", "stijlgids-demos.tsx"]) remove(`src/components/${f}`);
+for (const f of ["brand-picker.tsx", "match-card.tsx", "revenue-chart.tsx", "stijlgids-demos.tsx", "settings-client.tsx"]) remove(`src/components/${f}`);
 remove("src/lib/dummy-data.ts");
 remove("public/fctwente-logo.svg");
 remove("public/r");

@@ -21,6 +21,7 @@
         { "path": "src/components/empty-state.tsx", "type": "registry:component" },
         { "path": "src/components/error-state.tsx", "type": "registry:component" },
         { "path": "src/components/mini-calendar.tsx", "type": "registry:component" },
+        { "path": "src/components/settings-client.tsx", "type": "registry:component" },
         { "path": "src/lib/nav.ts", "type": "registry:lib" },
         { "path": "src/app/globals.css", "type": "registry:file", "target": "~/app/cockpit-shell.css" }
       ]
