@@ -3,9 +3,9 @@ name: Cockpit Shell
 description: Generiek dashboard-design (sidebar op gekleurd canvas, zwevend contentpaneel) zoals gebruikt in BOXR Cockpit en Homan Dashboard. Merk, kleuren en functionaliteit zijn vrij in te vullen.
 stack: Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · lucide-react · next/font
 colors:
-  brand: "#0021EF"                      # VERVANG — de enige accentkleur
-  brand-soft: "oklch(0.78 0.15 264)"    # zachtere stap van brand (charts, secundaire fills)
-  brand-tint: "oklch(0.95 0.05 264)"    # brand op fluisterniveau (badges, row-hover)
+  brand: "#4F46E5"                                        # VERVANG — de enige accentkleur (demo: indigo; BOXR #0021EF, Homan #E21821)
+  brand-soft: "color-mix(in oklch, var(--brand) 60%, white)"  # afgeleid: charts, secundaire fills
+  brand-tint: "color-mix(in oklch, var(--brand) 9%, white)"   # afgeleid: badges, row-hover
   ink: "oklch(0.16 0.01 250)"           # primaire tekst + donkere sidebar-basis
   canvas: "oklch(0.92 0.004 250)"       # buitenste body-kleur (fallback achter het gradient-canvas)
   panel: "oklch(0.975 0.003 250)"       # het zwevende contentpaneel
