@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cockpit-design-kit",
+  "homepage": "https://cockpit-design-kit.vercel.app",
+  "items": [
+    {
+      "name": "cockpit-shell",
+      "type": "registry:block",
+      "title": "Cockpit Shell",
+      "description": "Dashboard-shell: sidebar op gekleurd canvas, zwevend contentpaneel, header met ⌘K, plus kaart-, staat- en menucomponenten. Importeer cockpit-shell.css in je globals.css en bouw pagina's met <AppShell>.",
+      "dependencies": ["lucide-react", "tw-animate-css", "clsx", "tailwind-merge"],
+      "files": [
+        { "path": "src/components/app-shell.tsx", "type": "registry:component" },
+        { "path": "src/components/sidebar.tsx", "type": "registry:component" },
+        { "path": "src/components/command-palette.tsx", "type": "registry:component" },
+        { "path": "src/components/dropdown-menu.tsx", "type": "registry:component" },
+        { "path": "src/components/dialog.tsx", "type": "registry:component" },
+        { "path": "src/components/tabs.tsx", "type": "registry:component" },
+        { "path": "src/components/toast.tsx", "type": "registry:component" },
+        { "path": "src/components/kpi-card.tsx", "type": "registry:component" },
+        { "path": "src/components/empty-state.tsx", "type": "registry:component" },
+        { "path": "src/components/error-state.tsx", "type": "registry:component" },
+        { "path": "src/components/mini-calendar.tsx", "type": "registry:component" },
+        { "path": "src/lib/nav.ts", "type": "registry:lib" },
+        { "path": "src/app/globals.css", "type": "registry:file", "target": "~/app/cockpit-shell.css" }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 
 // Sleutels in localStorage. VERVANG per app zodat twee cockpits op localhost
 // elkaar niet in de weg zitten. `cockpit-brand` is alleen voor de demo-picker.
+// Querystring-overrides (?theme=dark, ?preset=homan) zijn er voor screenshots.
 const THEME_KEY = "cockpit-theme";
 const BRAND_KEY = "cockpit-brand";
 
@@ -40,14 +41,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: `
               try {
                 var d = document.documentElement;
-                var t = localStorage.getItem('${THEME_KEY}') || 'system';
+                var q = new URLSearchParams(location.search);
+                var t = q.get('theme') || localStorage.getItem('${THEME_KEY}') || 'system';
                 var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
                 if (dark) d.classList.add('dark');
                 var b = JSON.parse(localStorage.getItem('${BRAND_KEY}') || 'null');
-                if (b) {
+                if (b && !q.get('preset')) {
                   if (b.brand) d.style.setProperty('--brand', b.brand);
                   if (b.radius) d.style.setProperty('--radius', b.radius);
-                  if (b.canvas) d.setAttribute('data-canvas', b.canvas);
+                  if (b.canvas === 'ink') d.setAttribute('data-canvas', 'ink');
+                  if (b.preset) d.setAttribute('data-preset', b.preset);
+                }
+                if (q.get('preset') === 'homan') {
+                  d.style.setProperty('--brand', '#E21821');
+                  d.style.setProperty('--radius', '0.5rem');
+                  d.setAttribute('data-canvas', 'ink');
+                  d.setAttribute('data-preset', 'homan');
                 }
               } catch (e) {}
             `,

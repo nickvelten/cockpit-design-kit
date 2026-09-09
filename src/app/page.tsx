@@ -2,19 +2,20 @@ import Link from "next/link";
 import { ArrowRight, Ticket, IdCard, ShoppingBag, Percent } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { KpiCard } from "@/components/kpi-card";
+import { MatchCard } from "@/components/match-card";
+import { RevenueChart } from "@/components/revenue-chart";
 import { BADGES, KPIS, ORDERS, STATUS_STYLE, WEEKLY } from "@/lib/dummy-data";
 
 const ICONS = { tickets: Ticket, seizoenkaarten: IdCard, fanshop: ShoppingBag, bezetting: Percent } as const;
 
 export default function DashboardPage() {
-  const max = Math.max(...WEEKLY.map((w) => w.value));
   return (
     <AppShell title="Dashboard" badges={BADGES} userName="Sanne Bos">
       <div>
         <h1 className="page-title">Dashboard</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Fictieve data in FC Twente-branding. Dit is de demo van de Cockpit Design Kit; verander merk en kleur op de{" "}
-          <Link href="/stijlgids" className="text-brand font-medium hover:underline">
+          <Link href="/stijlgids" className="font-medium text-brand hover:underline">
             stijlgids
           </Link>
           .
@@ -38,58 +39,54 @@ export default function DashboardPage() {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-5">
-        <div className="bg-card rounded-xl border border-border p-5 lg:col-span-3">
-          <div className="flex items-baseline justify-between">
+        <div className="rounded-xl border border-border bg-card p-5 lg:col-span-3">
+          <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="section-title">Fanshop-omzet per week</div>
-              <div className="mt-1 text-2xl font-bold tracking-tight tabular-nums">€ 412k</div>
+              <div className="section-title">Fanshop-omzet</div>
+              <div className="text-sm text-muted-foreground">Per week, laatste 9 weken</div>
             </div>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">+12% t.o.v. vorige periode</span>
+            <div className="text-right">
+              <div className="text-2xl font-bold tabular-nums tracking-tight">€ 412k</div>
+              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">+12% t.o.v. vorige periode</span>
+            </div>
           </div>
-          <div className="mt-6 flex items-end gap-2 h-40">
-            {WEEKLY.map((w, i) => (
-              <div key={w.week} className="flex-1 h-full flex flex-col items-center gap-2 min-w-0">
-                <div className="flex-1 w-full flex items-end">
-                  <div
-                    className={i === WEEKLY.length - 1 ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-brand-soft"}
-                    style={{ height: `${(w.value / max) * 100}%` }}
-                    title={`${w.week}: € ${w.value}k`}
-                  />
-                </div>
-                <span className="text-[11px] text-muted-foreground tabular-nums">{w.week}</span>
-              </div>
-            ))}
-          </div>
+          <RevenueChart data={WEEKLY} className="mt-4 h-52" />
         </div>
 
-        <div className="bg-card rounded-xl border border-border lg:col-span-2 flex flex-col">
-          <div className="p-5 pb-3">
+        <div className="lg:col-span-2">
+          <MatchCard />
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between p-5 pb-3">
+          <div>
             <div className="section-title">Recente fanshop-orders</div>
+            <div className="text-sm text-muted-foreground">Laatste 24 uur</div>
           </div>
-          <ul className="flex-1 divide-y divide-border">
-            {ORDERS.slice(0, 5).map((o) => (
-              <li key={o.id} className="row-hover flex items-center justify-between gap-3 px-5 py-3 text-sm">
-                <div className="min-w-0">
-                  <div className="font-medium truncate">{o.klant}</div>
-                  <div className="text-xs text-muted-foreground font-mono">{o.id} · {o.datum}</div>
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${STATUS_STYLE[o.status].className}`}>
-                    {STATUS_STYLE[o.status].label}
-                  </span>
-                  <span className="tabular-nums font-medium">{o.bedrag}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/orders"
-            className="px-5 py-3 text-sm text-muted-foreground hover:text-brand flex items-center justify-between border-t border-border transition-colors group"
-          >
-            Alle fanshop-orders
-            <ArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
+          <Link href="/orders" className="group inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
+            Alle orders
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
+        <ul className="divide-y divide-border">
+          {ORDERS.slice(0, 5).map((o) => (
+            <li key={o.id} className="row-hover flex items-center justify-between gap-3 px-5 py-3 text-sm">
+              <div className="min-w-0">
+                <div className="truncate font-medium">{o.klant}</div>
+                <div className="font-mono text-xs text-muted-foreground">
+                  {o.id} · {o.datum}
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-3">
+                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status].className}`}>
+                  {STATUS_STYLE[o.status].label}
+                </span>
+                <span className="font-medium tabular-nums">{o.bedrag}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
     </AppShell>
   );

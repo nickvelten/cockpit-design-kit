@@ -52,3 +52,22 @@ export const USERS = [
   { naam: "Femke Kuipers", email: "femke@voorbeeld.nl", rol: "Commercie", actief: "Gisteren" },
   { naam: "Daan Mulder", email: "daan@voorbeeld.nl", rol: "Alleen lezen", actief: "3 dagen geleden" },
 ];
+
+// Volgende thuiswedstrijd en een mini-stand. Fictief; clubnamen zijn echt,
+// de cijfers niet.
+export const MATCH = {
+  home: "FC Twente",
+  away: "PSV",
+  when: "zo 14 sep · 14:30",
+  venue: "De Grolsch Veste",
+  sold: 27840,
+  capacity: 30205,
+};
+
+export const STANDINGS: { club: string; played: number; gd: number; points: number }[] = [
+  { club: "FC Twente", played: 4, gd: 7, points: 10 },
+  { club: "PSV", played: 4, gd: 9, points: 10 },
+  { club: "Feyenoord", played: 4, gd: 5, points: 9 },
+  { club: "AZ", played: 4, gd: 3, points: 7 },
+  { club: "Ajax", played: 4, gd: 2, points: 7 },
+];

@@ -3,72 +3,19 @@
 // components/sidebar.tsx — Cockpit Shell sidebar
 // Transparant op desktop (staat direct op het canvas), eigen gradient als
 // mobiele drawer. Actief item = massieve witte pill in de paneelkleur.
+// De navigatie zelf staat in src/lib/nav.ts (gedeeld met de command palette).
 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  Target,
-  Package,
-  ShoppingCart,
-  Ticket,
-  IdCard,
-  Wine,
-  Users,
-  Settings,
-  Palette,
-  X,
-} from "lucide-react";
+import { X } from "lucide-react";
+import { NAV, type NavItem } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-type NavItem = {
-  label: string;
-  href?: string;                 // geen href = roadmap-placeholder
-  icon: React.ComponentType<{ className?: string }>;
-  soon?: boolean;                // toont "Binnenkort" op hover, niet klikbaar
-  badgeKey?: string;             // sleutel in `badges`
-};
-type Section = { key: string; title: string; items: NavItem[] };
-
-// VERVANG: de navigatie van je eigen app. Volgorde: overzicht bovenaan,
-// dagelijks werk in het midden, beheer onderaan.
-const SECTIONS: Section[] = [
-  {
-    key: "overview",
-    title: "Overzicht",
-    items: [
-      { label: "Dashboard", href: "/", icon: LayoutDashboard },
-      { label: "Doelstellingen", href: "/doelstellingen", icon: Target },
-      { label: "Fanshop-orders", href: "/orders", icon: Package, badgeKey: "openOrders" },
-    ],
-  },
-  {
-    key: "commercie",
-    title: "Commercie",
-    items: [
-      { label: "Ticketing", href: "/sales", icon: Ticket },
-      { label: "Seizoenkaarten", icon: IdCard, soon: true },
-      { label: "Hospitality", icon: Wine, soon: true },
-      { label: "Fanshop", icon: ShoppingCart, soon: true },
-    ],
-  },
-  {
-    key: "admin",
-    title: "Beheer",
-    items: [
-      { label: "Gebruikers", href: "/users", icon: Users },
-      { label: "Instellingen", href: "/settings", icon: Settings },
-    ],
-  },
-  {
-    key: "kit",
-    title: "Design kit",
-    items: [{ label: "Stijlgids", href: "/stijlgids", icon: Palette }],
-  },
-];
-
 export type SidebarBadges = Record<string, number>;
+
+// Versie komt uit package.json via next.config.ts (NEXT_PUBLIC_APP_VERSION).
+const VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "dev";
 
 function isActivePath(href: string, pathname: string) {
   // Index-routes alleen exact matchen, anders blijft "Dashboard" altijd actief.
@@ -162,12 +109,7 @@ export function Sidebar({
         <Link href="/" aria-label="Home" className="inline-flex items-center gap-3">
           <Image src="/fctwente-logo.svg" alt="FC Twente" width={63} height={80} className="h-11 w-auto" priority />
           <span className="flex flex-col leading-none">
-            <span
-              className="text-[15px] font-semibold uppercase italic tracking-tight text-white"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              FC Twente
-            </span>
+            <span className="nav-section-label text-[15px] font-semibold tracking-tight text-white">FC Twente</span>
             <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/60">Cockpit</span>
           </span>
         </Link>
@@ -184,14 +126,9 @@ export function Sidebar({
       </div>
 
       <nav className="flex-1 px-3 pb-3 space-y-4 overflow-y-auto">
-        {SECTIONS.map((section) => (
+        {NAV.map((section) => (
           <div key={section.key}>
-            <p
-              className="px-3 pt-2 pb-1 text-[12px] font-semibold uppercase tracking-[0.1em] italic text-white/70"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {section.title}
-            </p>
+            <p className="nav-section-label px-3 pt-2 pb-1 text-[12px] font-semibold tracking-[0.1em] text-white/70">{section.title}</p>
             <ul className="mt-1 space-y-0.5">
               {section.items.map((item) => (
                 <NavRow
@@ -210,7 +147,7 @@ export function Sidebar({
         <p className="text-[11px] text-white/45 text-center pb-2 pt-1 leading-relaxed">
           Cockpit Design Kit
           <span className="mx-1.5 text-white/25">·</span>
-          <span className="font-mono">v0.1.0</span>
+          <span className="font-mono">v{VERSION}</span>
         </p>
       </div>
     </aside>

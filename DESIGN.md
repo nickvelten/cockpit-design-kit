@@ -42,7 +42,11 @@ Bijbehorende bestanden in deze map:
 | `src/app/layout.tsx` | Root layout met font-loading en thema-bootstrap. |
 | `src/components/app-shell.tsx` | Shell: sidebar + paneel + header + drawer op mobiel. |
 | `src/components/sidebar.tsx` | Sidebar met secties, actieve pill, badges. |
-| `src/components/kpi-card.tsx` | Voorbeeldkaart in de huisstijl. |
+| `src/components/kpi-card.tsx` | KPI-kaart in de huisstijl. |
+| `src/components/command-palette.tsx` | ⌘K zoeken over `src/lib/nav.ts`. |
+| `src/components/dropdown-menu.tsx`, `dialog.tsx`, `tabs.tsx`, `toast.tsx` | Menu, dialoog, tabs/segmented, toasts. |
+| `src/components/empty-state.tsx`, `error-state.tsx` | Lege en foutstaten. |
+| `src/components/mini-calendar.tsx` | Maandkalender / datumkiezer. |
 | `README.md` | Stappenplan om het over te nemen en te rebranden. |
 
 Live demo in FC Twente-branding (fan-referentie, fictieve data): https://cockpit-design-kit.vercel.app
@@ -83,6 +87,9 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 └──────────────────────────────────────────────────────────────────┘
 ```
 
+### 2.0 Presets
+De kit kent één opt-in preset, `<html data-preset="homan">`: warme neutralen (hue 60), `.page-title` zonder italic/uppercase en kleiner, sidebar-labels zonder italic. Combineer met `data-canvas="ink"`, `--brand: #E21821` en `--radius: 0.5rem` voor de Homan-look. De BOXR-look is de standaard (brand-canvas, `0.875rem`, italic koppen). De demo-picker op `/stijlgids` schakelt hiertussen.
+
 ### 2.1 Canvas (`.page-shell`)
 - `display:flex; min-height:100dvh; position:relative`.
 - Achtergrond = drie lagen: (1) radiale lichtvlek linksboven `rgba(255,255,255,.12)`, (2) optioneel dot-grid `24px × 24px` met 1px puntjes `rgba(255,255,255,.10)`, (3) verticale gradient van de canvaskleur: iets lichter bovenaan → basis op 45% → duidelijk donkerder onderaan.
@@ -115,7 +122,7 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 ### 2.4 Header (in het paneel)
 - `h-[68px] shrink-0 flex items-center justify-between gap-4 px-5 lg:px-7`.
 - Links: hamburger (alleen <1024px, `h-9 w-9 rounded-lg`), dan breadcrumb: `<appnaam muted>` › `<paginatitel font-semibold>`, optioneel een badge `rounded-full bg-brand-tint text-brand text-[11px]`.
-- Rechts, `gap-2`: notificatiebel, theme-toggle, **zoekpill** (`h-10 pl-4 pr-2 rounded-full` of `rounded-lg`, `bg-card border border-border text-muted-foreground`, met `<kbd>⌘K</kbd>` rechts), icoonknoppen `h-10 w-10 rounded-full border bg-card`, **user-pill** `h-10 rounded-lg border bg-card pl-1 pr-3` met initialen-avatar + naam.
+- Rechts, `gap-2`, **alles 40px hoog en volledig rond**: theme-toggle en andere icoonknoppen `h-10 w-10 rounded-full border bg-card`, **zoekpill** (`h-10 pl-4 pr-2 rounded-full bg-card border text-muted-foreground`, met `<kbd>⌘K</kbd>` rechts, opent de command palette), **user-pill** `h-10 rounded-full border bg-card pl-1 pr-2.5` met ronde initialen-avatar in brand, naam en chevron; opent een dropdown met Profiel, Instellingen, Uitloggen.
 
 ### 2.5 Main
 - `px-5 lg:px-7 py-6 flex-1 space-y-6 overflow-y-auto`.
@@ -145,9 +152,9 @@ Zo vervang je de brand: pas `--brand` aan in `:root`. Soft, tint, het canvas-gra
 | Body | Geist (sans) | 14px (`text-sm`) is de werkgrootte in tabellen en kaarten; 16px basis. |
 | Cijfers | Geist Mono of sans met `tabular-nums` | Overal waar getallen in kolommen staan. `.tabular-nums` blurt in privacy-modus. |
 | Paginatitel `.page-title` | Display-font (Archivo Black) | `clamp(1.875rem, 2.6vw, 2.625rem)`, `line-height .95`, `letter-spacing -0.04em`. BOXR: italic + uppercase. Homan: normaal, `clamp(1.6rem, 2.4vw, 2.25rem)`. |
-| Sectiekop `.section-title` | Display-font | `0.7rem uppercase tracking 0.08em`, kleur `oklch(0.45 …)` (dark `0.7`). |
-| Kaarttitel | Sans | `text-sm font-semibold` |
-| Sublabel | Sans | `text-sm text-muted-foreground` |
+| Kaart- en sectietitel `.section-title` | Sans | `text-sm font-semibold tracking -0.01em`, daaronder eventueel een sublabel in `text-sm text-muted-foreground`. Géén display-font, géén uppercase: die zijn voor `.page-title` en de sidebar-labels. |
+| Eyebrow `.eyebrow` | Sans | `11px font-semibold uppercase tracking .08em muted`, voor een groepje binnen een kaart. |
+| Sidebar-sectielabel `.nav-section-label` | Display-font | `12px font-semibold uppercase tracking .1em italic text-white/70`. |
 | KPI-waarde | Sans | `text-3xl font-bold tracking-tight tabular-nums` |
 | Badge / pill | Sans | `text-xs font-semibold px-2 py-0.5 rounded-full` |
 | kbd | Mono | `text-[10px] h-5 px-1.5 rounded border bg-muted/50` |
@@ -180,7 +187,17 @@ Fonts laden via `next/font/google` met CSS-variabelen (`--font-geist-sans`, `--f
 
 **Skeleton** — `.skeleton` shimmer; laad-frames tonen de echte sidebar en header-vorm zodat niets springt.
 
-**Command palette** — `⌘K`/`Ctrl K` opent zoeken; de zoekpill in de header dispatcht hetzelfde event.
+**Command palette** — `⌘K`/`Ctrl K` of de zoekpill opent zoeken over `NAV_PAGES`; pijltjes, Enter, Escape. Kaart `max-w-lg rounded-2xl` op `bg-black/40 backdrop-blur`, actief item in `brand-tint text-brand`.
+
+**Dropdown, dialoog, toast** — menu `w-56 rounded-xl border bg-popover p-1 shadow-lg`, items `rounded-lg px-2.5 py-2 text-sm`, gevaarlijke actie in rood-tint; dialoog `max-w-md rounded-2xl` met titel, omschrijving en footer met knoppen rechts; toasts rechtsonder, `rounded-xl border bg-card shadow-lg`, 3,5 s, icoon in tone-kleur.
+
+**Tabs en segmented** — tabs onderstreept (`border-b-2 border-brand` op actief, optionele count-pill); segmented `rounded-lg border bg-muted/50 p-0.5` met actieve `bg-card shadow-sm`.
+
+**Lege en foutstaten** — leeg: `border-dashed bg-card/60`, icoontegel `size-12 rounded-xl bg-brand-tint`, titel, één actie. Fout: `bg-red-50 border-red-200`, zelfde opbouw, actie "Opnieuw proberen". Nooit een massief rood vlak.
+
+**Datumkiezer** — maandgrid maandag-eerst, dagen `h-8 w-8 rounded-full`, gekozen `bg-brand text-white`, vandaag `ring-1 ring-brand/60`, bereik in `brand-tint`.
+
+**Charts (Recharts)** — geen gridlijnen, X-as zonder lijnen (`tick 11px muted`), Y-as verborgen, staven `radius 6`, laatste staaf `var(--brand)` en de rest `var(--brand-soft)`, tooltip als kleine kaart, cursor in `brand-tint` 60%.
 
 **Login** — zelfde dot-grid als het canvas, brand-glow achter de kaart, in dark mode zwart met blauwe puntjes.
 

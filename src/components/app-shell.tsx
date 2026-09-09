@@ -3,7 +3,7 @@
 // components/app-shell.tsx — Cockpit Shell
 // Canvas + sidebar + zwevend paneel + header. Onder 1024px wordt de sidebar
 // een drawer met backdrop, Escape sluit, body-scroll lock, focus terug naar
-// de hamburger.
+// de hamburger. ⌘K opent de command palette; rechtsboven thema en gebruiker.
 //
 // Gebruik per pagina:
 //   <AppShell title="Dashboard" badges={{ openOrders: 3 }}>
@@ -13,8 +13,11 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Menu, Search, Moon, Sun } from "lucide-react";
+import { ChevronDown, ChevronRight, LogOut, Menu, Moon, Search, Settings, Sun, UserCog } from "lucide-react";
 import { Sidebar, type SidebarBadges } from "./sidebar";
+import { CommandPalette } from "./command-palette";
+import { DropdownMenu } from "./dropdown-menu";
+import { Toaster, toast } from "./toast";
 
 const APP_NAME = "FC Twente"; // VERVANG: verschijnt in de breadcrumb
 const THEME_KEY = "cockpit-theme"; // zelfde sleutel als in layout.tsx
@@ -36,6 +39,9 @@ const subscribeTheme = (cb: () => void) => {
 const getDark = () => document.documentElement.classList.contains("dark");
 const getServerDark = () => false;
 
+const iconButton =
+  "h-10 w-10 rounded-full border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center justify-center transition-colors shrink-0";
+
 function ThemeToggle() {
   const dark = useSyncExternalStore(subscribeTheme, getDark, getServerDark);
   function toggle() {
@@ -47,15 +53,19 @@ function ThemeToggle() {
     themeListeners.forEach((l) => l());
   }
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={dark ? "Licht thema" : "Donker thema"}
-      className="h-10 w-10 rounded-full border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center justify-center transition-colors shrink-0"
-    >
+    <button type="button" onClick={toggle} aria-label={dark ? "Licht thema" : "Donker thema"} className={iconButton}>
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
+}
+
+function initialsOf(name: string) {
+  return name
+    .split(" ")
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 }
 
 export function AppShell({
@@ -70,6 +80,7 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const isMac = useSyncExternalStore(noopSubscribe, getPlatform, getServerPlatform);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -81,6 +92,17 @@ export function AppShell({
     setPrevPath(pathname);
     setDrawerOpen(false);
   }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -97,12 +119,7 @@ export function AppShell({
   }, [drawerOpen]);
 
   const close = useCallback(() => setDrawerOpen(false), []);
-  const initials = userName
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   return (
     <div className="page-shell">
@@ -128,7 +145,7 @@ export function AppShell({
       </div>
 
       <div className="page-panel">
-        <header className="flex h-[68px] shrink-0 items-center justify-between gap-4 px-5 lg:px-7">
+        <header className="flex h-[68px] shrink-0 items-center justify-between gap-3 px-4 sm:px-5 lg:px-7">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               ref={hamburgerRef}
@@ -139,47 +156,62 @@ export function AppShell({
             >
               <Menu className="size-5" />
             </button>
-            <nav className="flex min-w-0 items-center gap-1.5 text-sm shrink-0">
-              <span className="truncate text-muted-foreground">{APP_NAME}</span>
-              <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/50" />
+            <nav className="flex min-w-0 items-center gap-1.5 text-sm">
+              <span className="hidden truncate text-muted-foreground md:inline">{APP_NAME}</span>
+              <ChevronRight className="hidden size-3.5 shrink-0 text-muted-foreground/50 md:block" />
               <span className="truncate font-semibold text-foreground">{title}</span>
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 flex-1 max-w-xl justify-end">
-            {/* Zoekpill: koppel aan je command palette (⌘K) */}
+          <div className="flex flex-1 items-center justify-end gap-2 md:max-w-xl">
+            {/* Zoekpill: opent de command palette (⌘K) */}
             <button
               type="button"
-              className="flex-1 hidden md:flex items-center gap-2 h-10 pl-4 pr-2 rounded-full bg-card border border-border hover:bg-muted/50 hover:border-foreground/20 text-sm text-muted-foreground transition-colors"
+              onClick={() => setPaletteOpen(true)}
+              className="hidden h-10 flex-1 items-center gap-2 rounded-full border border-border bg-card pl-4 pr-2 text-sm text-muted-foreground transition-colors hover:border-foreground/20 hover:bg-muted/50 md:flex"
             >
               <Search className="size-4 text-muted-foreground/70" />
-              <span className="flex-1 text-left truncate">Zoeken…</span>
+              <span className="flex-1 truncate text-left">Zoeken…</span>
               <kbd
-                className="hidden sm:inline-flex items-center px-1.5 h-5 rounded border border-border bg-muted/50 text-[10px] font-mono text-muted-foreground"
+                className="hidden h-5 items-center rounded border border-border bg-muted/50 px-1.5 font-mono text-[10px] text-muted-foreground sm:inline-flex"
                 suppressHydrationWarning
               >
                 {isMac ? "⌘" : "Ctrl"}K
               </kbd>
             </button>
+            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Zoeken" className={`${iconButton} md:hidden`}>
+              <Search className="size-4" />
+            </button>
 
             <ThemeToggle />
 
-            {/* User-pill */}
-            <button
-              type="button"
-              aria-label={`Account van ${userName}`}
-              className="flex h-10 items-center gap-2.5 rounded-lg border border-border bg-card pr-3 pl-1 text-sm hover:bg-muted transition-colors"
-            >
-              <span className="size-8 rounded-md bg-brand text-white text-xs font-semibold inline-flex items-center justify-center">
-                {initials}
-              </span>
-              <span className="hidden sm:inline font-medium truncate max-w-[10rem]">{userName}</span>
-            </button>
+            {/* User-pill: zelfde ronding als de knoppen ernaast */}
+            <DropdownMenu
+              label={`Account van ${userName}`}
+              className="flex h-10 items-center gap-2 rounded-full border border-border bg-card pl-1 pr-2.5 text-sm transition-colors hover:bg-muted"
+              trigger={
+                <>
+                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white">
+                    {initialsOf(userName)}
+                  </span>
+                  <span className="hidden max-w-[10rem] truncate font-medium sm:inline">{userName}</span>
+                  <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
+                </>
+              }
+              items={[
+                { label: "Profiel", icon: UserCog, onSelect: () => toast("Profiel is nog niet beschikbaar in de demo", { tone: "info" }) },
+                { label: "Instellingen", icon: Settings, href: "/settings" },
+                { label: "Uitloggen", icon: LogOut, href: "/login", tone: "danger", separatorBefore: true },
+              ]}
+            />
           </div>
         </header>
 
-        <main className="px-5 lg:px-7 py-6 flex-1 space-y-6 overflow-y-auto">{children}</main>
+        <main className="flex-1 space-y-6 overflow-y-auto px-4 py-6 sm:px-5 lg:px-7">{children}</main>
       </div>
+
+      <CommandPalette open={paletteOpen} onClose={closePalette} />
+      <Toaster />
     </div>
   );
 }

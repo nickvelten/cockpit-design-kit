@@ -293,16 +293,54 @@
   color: var(--foreground);
 }
 
+/* Kaart- en sectietitel: gewoon Geist semibold. Geen display-font, geen
+ * uppercase; dat blijft voorbehouden aan .page-title en de sidebar-labels. */
 .section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+/* Klein muted label boven een groepje binnen een kaart. */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+}
+
+/* Sidebar-sectielabels en wordmark: display-font, italic, uppercase. */
+.nav-section-label {
   font-family: var(--font-display), system-ui, sans-serif;
   font-style: italic;
   text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  font-weight: 400;
-  color: oklch(0.45 0.01 250);
 }
-.dark .section-title { color: oklch(0.7 0.01 250); }
+
+/* ============================================================================
+ * PRESET "homan" — laat zien hoe ver de stijl buigt: warme neutralen,
+ * rustige koppen zonder italic/uppercase. Activeren: <html data-preset="homan">.
+ * ========================================================================== */
+[data-preset="homan"] {
+  --ink: #18272d;
+  --canvas: oklch(0.94 0.005 60);
+  --panel: oklch(0.985 0.003 60);
+  --secondary: oklch(0.96 0.006 60);
+  --muted: oklch(0.95 0.006 60);
+  --muted-foreground: oklch(0.5 0.012 60);
+  --border: oklch(0.9 0.01 60);
+  --input: oklch(0.9 0.01 60);
+}
+[data-preset="homan"] .page-title {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.05;
+}
+[data-preset="homan"] .nav-section-label { font-style: normal; }
 
 /* ============================================================================
  * UTILITIES
@@ -363,6 +401,19 @@
     radial-gradient(circle at 75% 35%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 40%),
     radial-gradient(circle, color-mix(in oklab, var(--brand) 12%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
     #0a0d12;
+}
+
+.login-brand { background: var(--brand); }
+.dark .login-brand { background: #0a0d12; }
+.login-brand-dots {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.login-brand-glow { background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 65%); }
+.dark .login-brand-dots {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand) 45%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.dark .login-brand-glow {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand) 28%, transparent), transparent 65%);
 }
 
 /* Privacy-modus: cijfers blurren voor screenshares. Toggle: <html class="privacy-blur"> */
