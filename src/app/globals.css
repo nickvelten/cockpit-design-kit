@@ -1,0 +1,388 @@
+/* ============================================================================
+ * Cockpit Shell — globals.css
+ * Generieke versie van de BOXR Cockpit / Homan Dashboard styling.
+ * Tailwind v4 + shadcn/ui. Zoek op "VERVANG" voor de merk-knoppen.
+ *
+ * Alles hangt aan drie variabelen: --brand, --ink en --radius. De rest wordt
+ * daarvan afgeleid met color-mix, dus één kleur wisselen is genoeg.
+ * ========================================================================== */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Fonts komen uit next/font in layout.tsx */
+  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Brand als Tailwind-kleur: bg-brand, text-brand, border-brand */
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
+  --color-ink: var(--ink);
+
+  /* Eén radius, vaste verhoudingen */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/* ----------------------------------------------------------------------------
+ * Tokens — light
+ * -------------------------------------------------------------------------- */
+:root {
+  /* VERVANG: de enige accentkleur. Soft en tint worden afgeleid. */
+  --brand: #4F46E5;
+  --brand-soft: color-mix(in oklch, var(--brand) 60%, white);
+  --brand-tint: color-mix(in oklch, var(--brand) 9%, white);
+
+  /* Neutralen, koel en licht getint. Bij een warm merk: hue 60 (zie Homan). */
+  --ink: oklch(0.16 0.01 250);
+  --canvas: oklch(0.92 0.004 250);
+  --panel: oklch(0.975 0.003 250);
+
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.97 0.005 250);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.5 0.01 250);
+  --accent: var(--brand-tint);
+  --accent-foreground: var(--brand);
+  --destructive: oklch(0.62 0.21 27);
+  --border: oklch(0.92 0.005 250);
+  --input: oklch(0.92 0.005 250);
+  --ring: var(--brand);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--brand-soft);
+  --chart-3: oklch(0.45 0.01 250);
+  --chart-4: oklch(0.6 0.15 200);
+  --chart-5: oklch(0.7 0.18 30);
+
+  /* VERVANG naar smaak: 0.875rem (rond, BOXR) of 0.5rem (strak, Homan) */
+  --radius: 0.875rem;
+
+  --sidebar: var(--ink);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.25 0.02 250);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: var(--brand);
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ----------------------------------------------------------------------------
+ * Tokens — dark (near-black, brand blijft het accent)
+ * -------------------------------------------------------------------------- */
+.dark {
+  --brand-tint: color-mix(in oklch, var(--brand) 22%, transparent);
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ----------------------------------------------------------------------------
+ * Base
+ * -------------------------------------------------------------------------- */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+  /* 16px is de standaard. Homan gebruikt 16.5px: alles is rem-based, dus
+   * tekst én witruimte schalen mee. */
+  html { @apply font-sans; font-size: 16px; }
+
+  .tabular-nums, [class*="font-mono"] { font-variant-numeric: tabular-nums; }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================================
+ * PAGE SHELL — het canvas
+ * De sidebar staat direct op dit canvas (transparant), het contentpaneel
+ * zweeft erin. Twee smaken: brandkleur (standaard) of donkere inkt
+ * (<html data-canvas="ink">). Beide zijn afgeleid van de tokens.
+ * ========================================================================== */
+.page-shell,
+.sidebar-gradient {
+  --shell-top: color-mix(in oklab, var(--brand) 88%, white);
+  --shell-mid: var(--brand);
+  --shell-bottom: color-mix(in oklab, var(--brand) 72%, black);
+  --shell-dot: rgba(255, 255, 255, 0.10);
+}
+[data-canvas="ink"] .page-shell,
+[data-canvas="ink"] .sidebar-gradient {
+  --shell-top: color-mix(in oklab, var(--ink) 86%, white);
+  --shell-mid: var(--ink);
+  --shell-bottom: color-mix(in oklab, var(--ink) 65%, black);
+  --shell-dot: transparent;
+}
+.dark .page-shell,
+.dark .sidebar-gradient {
+  --shell-top: color-mix(in oklab, var(--brand) 18%, #0a0d12);
+  --shell-mid: #0a0d12;
+  --shell-bottom: #05070b;
+  --shell-dot: color-mix(in oklab, var(--brand) 28%, transparent);
+}
+
+.page-shell {
+  display: flex;
+  min-height: 100dvh;
+  position: relative;
+  background-image:
+    radial-gradient(58% 44% at 12% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(circle, var(--shell-dot) 1px, transparent 1px),
+    linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bottom) 100%);
+  background-size: auto, 24px 24px, auto;
+  background-attachment: fixed, fixed, fixed;
+}
+
+/* Mobiele drawer heeft wél een eigen ondergrond (zelfde gradient als canvas). */
+.sidebar-gradient {
+  background-image:
+    radial-gradient(58% 44% at 12% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 45%, var(--shell-bottom) 100%);
+}
+
+/* ============================================================================
+ * PAGE PANEL — het zwevende contentpaneel
+ * ========================================================================== */
+.page-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: var(--panel);
+  margin: 8px 8px 8px 0;             /* links 0: daar staat de sidebar */
+  border-radius: 18px;
+  min-height: calc(100vh - 16px);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.16),
+    0 12px 32px -12px rgba(0, 0, 0, 0.42);
+}
+.dark .page-panel { background: oklch(0.14 0.005 250); }
+
+@media (min-width: 1024px) {
+  .page-panel {
+    margin: 12px 12px 12px 0;
+    border-radius: 22px;
+    min-height: calc(100vh - 24px);
+  }
+}
+
+/* Accentstrip bovenaan — het handtekeningdetail */
+.page-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--brand) 22%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .page-panel::before { height: 4px; border-radius: 22px 22px 0 0; }
+}
+
+/* Onder 1024px: paneel vult het scherm, sidebar is een drawer */
+@media (max-width: 1023px) {
+  .page-panel { margin: 0; border-radius: 0; min-height: 100dvh; }
+  .page-panel::before { border-radius: 0; }
+}
+
+/* Zachte overgang tussen routes */
+.page-panel > main > * { animation: panel-fade 320ms var(--ease); }
+@keyframes panel-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================================
+ * TYPOGRAFIE — display-koppen
+ * ========================================================================== */
+/* Paginatitel. BOXR: italic + uppercase. Homan: geen italic, normale case
+ * en iets kleiner (clamp(1.6rem, 2.4vw, 2.25rem), line-height 1.05). */
+.page-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  font-weight: 400;              /* Archivo Black is zelf al 900 */
+  font-size: clamp(1.875rem, 2.6vw, 2.625rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--foreground);
+}
+
+.section-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  color: oklch(0.45 0.01 250);
+}
+.dark .section-title { color: oklch(0.7 0.01 250); }
+
+/* ============================================================================
+ * UTILITIES
+ * ========================================================================== */
+@layer utilities {
+  .card-chrome {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Tabelrij-hover: tint + brand-streep links */
+  .row-hover { transition: background-color 0.15s, box-shadow 0.15s; }
+  .row-hover:hover {
+    background-color: color-mix(in oklab, var(--brand-tint) 60%, transparent);
+    box-shadow: inset 3px 0 0 var(--brand);
+  }
+
+  .hero-glow {
+    box-shadow:
+      0 1px 0 color-mix(in oklab, var(--brand) 6%, transparent),
+      0 12px 40px -12px color-mix(in oklab, var(--brand) 35%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--brand) 8%, transparent);
+  }
+
+  .brand-dot {
+    display: inline-block;
+    width: 0.5rem; height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--brand);
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--muted) 0%,
+    color-mix(in oklab, var(--muted) 60%, white) 50%,
+    var(--muted) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  border-radius: 8px;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Login-canvas: zelfde dot-grid, brand-glow achter de kaart */
+.login-canvas {
+  background:
+    radial-gradient(circle at 70% 40%, color-mix(in oklab, var(--brand) 10%, transparent), transparent 45%),
+    radial-gradient(circle, color-mix(in oklab, var(--brand) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    #e6e8ec;
+}
+.dark .login-canvas {
+  background:
+    radial-gradient(circle at 75% 35%, color-mix(in oklab, var(--brand) 12%, transparent), transparent 40%),
+    radial-gradient(circle, color-mix(in oklab, var(--brand) 12%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    #0a0d12;
+}
+
+/* Privacy-modus: cijfers blurren voor screenshares. Toggle: <html class="privacy-blur"> */
+.privacy-blur .tabular-nums { filter: blur(6px); transition: filter 120ms ease-out; }
+
+/* ============================================================================
+ * DARK-MODE AUTOFIX voor hardcoded status-kleuren (bg-*-50 / text-*-700)
+ * Zo kun je in componenten gewoon bg-emerald-50 text-emerald-700 schrijven.
+ * ========================================================================== */
+.dark .bg-emerald-50, .dark .bg-emerald-100 { background-color: color-mix(in oklab, oklch(0.65 0.20 145) 20%, transparent); }
+.dark .bg-amber-50,   .dark .bg-amber-100   { background-color: color-mix(in oklab, oklch(0.75 0.18 75) 20%, transparent); }
+.dark .bg-red-50,     .dark .bg-red-100     { background-color: color-mix(in oklab, oklch(0.60 0.22 25) 20%, transparent); }
+.dark .bg-blue-50,    .dark .bg-blue-100    { background-color: color-mix(in oklab, oklch(0.55 0.20 264) 22%, transparent); }
+.dark .bg-violet-100  { background-color: color-mix(in oklab, oklch(0.55 0.25 295) 22%, transparent); }
+.dark .bg-orange-100  { background-color: color-mix(in oklab, oklch(0.65 0.18 50) 22%, transparent); }
+.dark .bg-slate-100   { background-color: color-mix(in oklab, oklch(0.45 0.02 250) 30%, transparent); }
+
+.dark .text-emerald-600, .dark .text-emerald-700 { color: oklch(0.75 0.18 145); }
+.dark .text-amber-600,   .dark .text-amber-700, .dark .text-amber-800 { color: oklch(0.82 0.15 80); }
+.dark .text-red-600,     .dark .text-red-700,   .dark .text-red-800   { color: oklch(0.75 0.20 25); }
+.dark .text-blue-600,    .dark .text-blue-700,  .dark .text-blue-800  { color: oklch(0.78 0.18 264); }
+.dark .text-violet-600,  .dark .text-violet-700 { color: oklch(0.78 0.20 295); }
+.dark .text-orange-600,  .dark .text-orange-700 { color: oklch(0.78 0.18 50); }
+.dark .text-slate-700 { color: oklch(0.85 0.01 250); }

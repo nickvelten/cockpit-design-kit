@@ -1,0 +1,60 @@
+// src/app/layout.tsx — Cockpit Shell root layout
+// Fonts via next/font, thema- en brand-bootstrap vóór de eerste paint (geen flits).
+
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Archivo_Black } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+
+// VERVANG: het display-font is het makkelijkste merk-knopje. Neem wat je
+// website gebruikt. Archivo Black heeft één gewicht, vandaar weight: "400".
+const display = Archivo_Black({
+  variable: "--font-display",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: { default: "Acme Cockpit", template: "%s · Acme Cockpit" }, // VERVANG
+  description: "Demo van de Cockpit Design Kit: sidebar op gekleurd canvas, zwevend contentpaneel.",
+};
+
+// Sleutels in localStorage. VERVANG per app zodat twee cockpits op localhost
+// elkaar niet in de weg zitten. `cockpit-brand` is alleen voor de demo-picker.
+const THEME_KEY = "cockpit-theme";
+const BRAND_KEY = "cockpit-brand";
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="nl"
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var d = document.documentElement;
+                var t = localStorage.getItem('${THEME_KEY}') || 'system';
+                var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (dark) d.classList.add('dark');
+                var b = JSON.parse(localStorage.getItem('${BRAND_KEY}') || 'null');
+                if (b) {
+                  if (b.brand) d.style.setProperty('--brand', b.brand);
+                  if (b.radius) d.style.setProperty('--radius', b.radius);
+                  if (b.canvas) d.setAttribute('data-canvas', b.canvas);
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
