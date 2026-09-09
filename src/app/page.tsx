@@ -48,12 +48,14 @@ export default function DashboardPage() {
           </div>
           <div className="mt-6 flex items-end gap-2 h-40">
             {WEEKLY.map((w, i) => (
-              <div key={w.week} className="flex-1 flex flex-col items-center gap-2 min-w-0">
-                <div
-                  className={i === WEEKLY.length - 1 ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-brand-soft"}
-                  style={{ height: `${(w.value / max) * 100}%` }}
-                  title={`${w.week}: € ${w.value}k`}
-                />
+              <div key={w.week} className="flex-1 h-full flex flex-col items-center gap-2 min-w-0">
+                <div className="flex-1 w-full flex items-end">
+                  <div
+                    className={i === WEEKLY.length - 1 ? "w-full rounded-md bg-brand" : "w-full rounded-md bg-brand-soft"}
+                    style={{ height: `${(w.value / max) * 100}%` }}
+                    title={`${w.week}: € ${w.value}k`}
+                  />
+                </div>
                 <span className="text-[11px] text-muted-foreground tabular-nums">{w.week}</span>
               </div>
             ))}
