@@ -38,12 +38,14 @@ Bijbehorende bestanden in deze map:
 
 | Bestand | Wat |
 |---|---|
-| `globals.css` | Alle tokens, light/dark, page-shell, page-panel, page-title, utilities. Copy-paste. |
-| `layout.tsx` | Root layout met font-loading en dark-mode bootstrap. |
-| `components/app-shell.tsx` | Shell: sidebar + paneel + header + drawer op mobiel. |
-| `components/sidebar.tsx` | Sidebar met secties, actieve pill, badges. |
-| `components/kpi-card.tsx` | Voorbeeldkaart in de huisstijl. |
+| `src/app/globals.css` | Alle tokens, light/dark, page-shell, page-panel, page-title, utilities. Copy-paste. |
+| `src/app/layout.tsx` | Root layout met font-loading en thema-bootstrap. |
+| `src/components/app-shell.tsx` | Shell: sidebar + paneel + header + drawer op mobiel. |
+| `src/components/sidebar.tsx` | Sidebar met secties, actieve pill, badges. |
+| `src/components/kpi-card.tsx` | Voorbeeldkaart in de huisstijl. |
 | `README.md` | Stappenplan om het over te nemen en te rebranden. |
+
+Live demo met dummy branding: https://cockpit-design-kit.vercel.app
 
 ---
 
@@ -132,7 +134,7 @@ Regels, niet alleen waarden:
 4. **Status-kleuren** (succes/waarschuwing/fout) altijd als getinte achtergrond + gekleurde tekst, nooit als massief vlak. In dark mode automatisch getemperd via de `.dark .bg-*-50` overrides in `globals.css`.
 5. **Dark mode** = near-black, niet donkergrijs-blauw: background `oklch(0.16 0 0)`, card `oklch(0.21 0 0)`, borders `white/10`. Brand blijft dezelfde kleur en wordt het accent op zwart.
 
-Zo vervang je de brand: pas `--brand`, `--brand-soft`, `--brand-tint` aan in `:root`, de hue in de neutralen, en de RGB-waarden in `.page-shell` / `.login-canvas`. Meer niet.
+Zo vervang je de brand: pas `--brand` aan in `:root`. Soft, tint, het canvas-gradient en de accentstrip worden daarvan afgeleid met `color-mix`. Wil je de neutralen laten meekleuren, pas dan de hue in `--ink`, `--canvas`, `--panel` en `--border` aan.
 
 ---
 
@@ -188,12 +190,12 @@ Fonts laden via `next/font/google` met CSS-variabelen (`--font-geist-sans`, `--f
 
 | Wat | Waar | Moeite |
 |---|---|---|
-| Brandkleur | `:root` (`--brand*`), hue in neutralen, RGB in `.page-shell`/`.login-canvas` | 10 min |
-| Canvas-smaak (brand of ink) | `.page-shell` gradient | 5 min |
+| Brandkleur | `:root` → `--brand` (rest is afgeleid) | 1 min |
+| Canvas-smaak (brand of ink) | `<html data-canvas="ink">` in `layout.tsx` | 1 min |
 | Display-font | `layout.tsx` + `--font-display` | 5 min |
 | Radius | `--radius` | 1 min |
 | Logo | `components/sidebar.tsx` | 2 min |
-| Navigatie | `sections[]` in `sidebar.tsx` | per project |
+| Navigatie | `SECTIONS` in `sidebar.tsx` | per project |
 | App-naam in breadcrumb | `app-shell.tsx` | 1 min |
 | Basis-fontgrootte | `html { font-size }` | 1 min |
 
