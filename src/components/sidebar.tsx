@@ -3,13 +3,16 @@
 // components/sidebar.tsx — Cockpit Shell sidebar
 // Transparant op desktop (staat direct op het canvas), eigen gradient als
 // mobiele drawer. Actief item = massieve witte pill in de paneelkleur.
+// Secties klappen in met een klik op de kop; de actieve pagina blijft dan
+// zichtbaar en de keuze wordt per browser onthouden.
 // De navigatie zelf staat in src/lib/nav.ts (gedeeld met de command palette).
 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { NAV, type NavItem } from "@/lib/nav";
+import { parseStored, useStored } from "@/lib/stored";
 import { cn } from "@/lib/utils";
 
 export type SidebarBadges = Record<string, number>;
@@ -73,6 +76,8 @@ function NavRow({ item, pathname, badge }: { item: NavItem; pathname: string; ba
   );
 }
 
+const isKeys = (v: unknown): v is string[] => Array.isArray(v) && v.every((k) => typeof k === "string");
+
 export function Sidebar({
   badges = {},
   mobile = false,
@@ -83,6 +88,13 @@ export function Sidebar({
   onClose?: () => void;
 }) {
   const pathname = usePathname();
+  const [raw, store] = useStored("cockpit-nav-collapsed");
+  const collapsed = parseStored(raw, isKeys, []);
+  const idPrefix = mobile ? "nav-m" : "nav";
+
+  function toggle(key: string) {
+    store(JSON.stringify(collapsed.includes(key) ? collapsed.filter((k) => k !== key) : [...collapsed, key]));
+  }
 
   const wrapperClass = mobile
     ? "sidebar-gradient flex h-full w-full flex-col overflow-hidden text-white"
@@ -126,21 +138,34 @@ export function Sidebar({
       </div>
 
       <nav className="flex-1 px-3 pb-3 space-y-4 overflow-y-auto">
-        {NAV.map((section) => (
-          <div key={section.key}>
-            <p className="nav-section-label px-3 pt-2 pb-1 text-[12px] font-semibold tracking-[0.1em] text-white/70">{section.title}</p>
-            <ul className="mt-1 space-y-0.5">
-              {section.items.map((item) => (
-                <NavRow
-                  key={item.label}
-                  item={item}
-                  pathname={pathname}
-                  badge={item.badgeKey ? badges[item.badgeKey] : undefined}
+        {NAV.map((section) => {
+          const open = !collapsed.includes(section.key);
+          const items = open ? section.items : section.items.filter((i) => i.href && isActivePath(i.href, pathname));
+          // Een badge in een ingeklapte sectie mag niet ongezien blijven.
+          const hidden = open ? 0 : section.items.reduce((n, i) => n + (!items.includes(i) && i.badgeKey ? (badges[i.badgeKey] ?? 0) : 0), 0);
+          return (
+            <div key={section.key}>
+              <button
+                type="button"
+                onClick={() => toggle(section.key)}
+                aria-expanded={open}
+                aria-controls={`${idPrefix}-${section.key}`}
+                className="group/section flex w-full items-center gap-2 rounded-[8px] px-3 pb-1 pt-2 text-left text-white/70 hover:text-white"
+              >
+                <span className="nav-section-label flex-1 text-[12px] font-semibold tracking-[0.1em]">{section.title}</span>
+                {hidden > 0 && <span className="text-[10px] font-bold tabular-nums">{hidden}</span>}
+                <ChevronDown
+                  className={cn("size-3.5 transition", open ? "opacity-0 group-hover/section:opacity-70 group-focus-visible/section:opacity-70" : "-rotate-90 opacity-70")}
                 />
-              ))}
-            </ul>
-          </div>
-        ))}
+              </button>
+              <ul id={`${idPrefix}-${section.key}`} className="mt-1 space-y-0.5">
+                {items.map((item) => (
+                  <NavRow key={item.label} item={item} pathname={pathname} badge={item.badgeKey ? badges[item.badgeKey] : undefined} />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
 
       <div className="px-3 pt-3 border-t border-white/10">

@@ -4,10 +4,10 @@
 export const BADGES = { openOrders: 12 };
 
 export const KPIS = [
-  { key: "tickets", title: "Ticketverkoop", sub: "Volgende thuiswedstrijd", value: "27.840", delta: "+4,1%", tone: "up" as const, footer: "Naar ticketing", href: "/sales" },
-  { key: "seizoenkaarten", title: "Seizoenkaarten", sub: "Seizoen 2026/27", value: "24.115", delta: "+2,3%", tone: "up" as const, footer: "Doelstellingen", href: "/doelstellingen" },
-  { key: "fanshop", title: "Fanshop-omzet", sub: "Deze maand", value: "€ 96.400", delta: "+11,8%", tone: "up" as const, footer: "Fanshop-orders", href: "/orders" },
-  { key: "bezetting", title: "Bezettingsgraad", sub: "De Grolsch Veste, gemiddeld", value: "97,2%", delta: "-0,4%", tone: "down" as const },
+  { key: "tickets", title: "Ticketverkoop", sub: "Volgende thuiswedstrijd", value: "27.840", delta: "+4,1%", tone: "up" as const, trend: [18, 19, 21, 20, 23, 25, 27.8], footer: "Naar ticketing", href: "/sales" },
+  { key: "seizoenkaarten", title: "Seizoenkaarten", sub: "Seizoen 2026/27", value: "24.115", delta: "+2,3%", tone: "up" as const, trend: [21, 21.6, 22.4, 23, 23.5, 23.9, 24.1], footer: "Doelstellingen", href: "/doelstellingen" },
+  { key: "fanshop", title: "Fanshop-omzet", sub: "Deze maand", value: "€ 96.400", delta: "+11,8%", tone: "up" as const, trend: [61, 70, 66, 78, 74, 88, 96.4], footer: "Fanshop-orders", href: "/orders" },
+  { key: "bezetting", title: "Bezettingsgraad", sub: "De Grolsch Veste, gemiddeld", value: "97,2%", delta: "-0,4%", tone: "down" as const, trend: [97.9, 98.1, 97.6, 97.8, 97.4, 97.6, 97.2] },
 ];
 
 export const WEEKLY = [
@@ -23,15 +23,33 @@ export const WEEKLY = [
 ];
 
 export type OrderStatus = "open" | "verzonden" | "wacht";
-export const ORDERS: { id: string; klant: string; bedrag: string; status: OrderStatus; datum: string }[] = [
-  { id: "#48210", klant: "J. ter Haar", bedrag: "€ 89,95", status: "open", datum: "Vandaag 09:12" },
-  { id: "#48209", klant: "Supportersclub Hengelo", bedrag: "€ 1.240,00", status: "wacht", datum: "Vandaag 08:47" },
-  { id: "#48208", klant: "M. Nijhuis", bedrag: "€ 124,90", status: "verzonden", datum: "Gisteren" },
-  { id: "#48207", klant: "B. Oude Elberink", bedrag: "€ 64,95", status: "open", datum: "Gisteren" },
-  { id: "#48206", klant: "S. Wolbers", bedrag: "€ 39,95", status: "verzonden", datum: "4 sep" },
-  { id: "#48205", klant: "Basisschool De Esch", bedrag: "€ 2.180,00", status: "wacht", datum: "4 sep" },
-  { id: "#48204", klant: "L. Scholten", bedrag: "€ 99,90", status: "verzonden", datum: "3 sep" },
+export const KANALEN = ["Webshop", "Stadionwinkel", "Zakelijk"] as const;
+export type Order = {
+  id: string;
+  klant: string;
+  bedrag: number;
+  status: OrderStatus;
+  kanaal: (typeof KANALEN)[number];
+  /** Aantal dagen geleden, zodat de demo nooit veroudert. */
+  dagen: number;
+};
+export const ORDERS: Order[] = [
+  { id: "#48210", klant: "J. ter Haar", bedrag: 89.95, status: "open", kanaal: "Webshop", dagen: 0 },
+  { id: "#48209", klant: "Supportersclub Hengelo", bedrag: 1240, status: "wacht", kanaal: "Zakelijk", dagen: 0 },
+  { id: "#48208", klant: "M. Nijhuis", bedrag: 124.9, status: "verzonden", kanaal: "Webshop", dagen: 1 },
+  { id: "#48207", klant: "B. Oude Elberink", bedrag: 64.95, status: "open", kanaal: "Stadionwinkel", dagen: 1 },
+  { id: "#48206", klant: "S. Wolbers", bedrag: 39.95, status: "verzonden", kanaal: "Webshop", dagen: 3 },
+  { id: "#48205", klant: "Basisschool De Esch", bedrag: 2180, status: "wacht", kanaal: "Zakelijk", dagen: 4 },
+  { id: "#48204", klant: "L. Scholten", bedrag: 99.9, status: "verzonden", kanaal: "Webshop", dagen: 6 },
+  { id: "#48203", klant: "R. Kamphuis", bedrag: 149.85, status: "open", kanaal: "Webshop", dagen: 9 },
+  { id: "#48202", klant: "Bakkerij Ter Steege", bedrag: 675, status: "verzonden", kanaal: "Zakelijk", dagen: 14 },
+  { id: "#48201", klant: "A. Lansink", bedrag: 24.95, status: "verzonden", kanaal: "Stadionwinkel", dagen: 21 },
+  { id: "#48200", klant: "E. Morsink", bedrag: 74.9, status: "verzonden", kanaal: "Webshop", dagen: 38 },
+  { id: "#48199", klant: "Camping Het Lutterzand", bedrag: 890, status: "verzonden", kanaal: "Zakelijk", dagen: 62 },
 ];
+
+export const euro = (n: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(n);
+export const orderDatum = (o: Order) => (o.dagen === 0 ? "Vandaag" : o.dagen === 1 ? "Gisteren" : `${o.dagen} dagen geleden`);
 
 export const STATUS_STYLE: Record<OrderStatus, { label: string; className: string }> = {
   open: { label: "Open", className: "bg-blue-50 text-blue-700" },

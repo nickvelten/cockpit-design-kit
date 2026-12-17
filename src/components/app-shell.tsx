@@ -13,14 +13,14 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronRight, LogOut, Menu, Moon, Search, Settings, Sun, UserCog } from "lucide-react";
+import { ChevronDown, ChevronRight, LogOut, Menu, Monitor, Moon, Search, Settings, Sun, UserCog } from "lucide-react";
 import { Sidebar, type SidebarBadges } from "./sidebar";
 import { CommandPalette } from "./command-palette";
 import { DropdownMenu } from "./dropdown-menu";
 import { Toaster, toast } from "./toast";
+import { THEME_OPTIONS, useTheme, useThemeSync } from "@/lib/theme";
 
 const APP_NAME = "FC Twente"; // VERVANG: verschijnt in de breadcrumb
-const THEME_KEY = "cockpit-theme"; // zelfde sleutel als in layout.tsx
 
 // Het platform is pas in de browser bekend. Op de server (en tijdens hydratie)
 // is het null, zodat de eerste client-render gelijk is aan de server-HTML.
@@ -28,34 +28,21 @@ const noopSubscribe = () => () => {};
 const getPlatform = (): boolean | null => /Mac|iPhone|iPad/.test(navigator.platform);
 const getServerPlatform = (): boolean | null => null;
 
-// Thema-status leeft in de DOM (class "dark" op <html>), gezet door het
-// bootstrap-script in layout.tsx. Hier lezen we hem via useSyncExternalStore,
-// zodat er geen setState in een effect nodig is.
-const themeListeners = new Set<() => void>();
-const subscribeTheme = (cb: () => void) => {
-  themeListeners.add(cb);
-  return () => themeListeners.delete(cb);
-};
-const getDark = () => document.documentElement.classList.contains("dark");
-const getServerDark = () => false;
-
 const iconButton =
   "h-10 w-10 rounded-full border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center justify-center transition-colors shrink-0";
 
-function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribeTheme, getDark, getServerDark);
-  function toggle() {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem(THEME_KEY, next ? "dark" : "light");
-    } catch {}
-    themeListeners.forEach((l) => l());
-  }
+const THEME_ICON = { system: Monitor, light: Sun, dark: Moon } as const;
+
+function ThemeMenu() {
+  const [theme, setTheme] = useTheme();
+  const Icon = THEME_ICON[theme];
   return (
-    <button type="button" onClick={toggle} aria-label={dark ? "Licht thema" : "Donker thema"} className={iconButton}>
-      {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-    </button>
+    <DropdownMenu
+      label="Thema"
+      className={iconButton}
+      trigger={<Icon className="size-4" />}
+      items={THEME_OPTIONS.map((o) => ({ label: o.label, icon: THEME_ICON[o.value], checked: o.value === theme, onSelect: () => setTheme(o.value) }))}
+    />
   );
 }
 
@@ -84,6 +71,7 @@ export function AppShell({
   const isMac = useSyncExternalStore(noopSubscribe, getPlatform, getServerPlatform);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+  useThemeSync();
 
   // Drawer sluiten bij navigatie: state bijstellen op een veranderde waarde,
   // dus tijdens het renderen en niet in een effect.
@@ -123,6 +111,12 @@ export function AppShell({
 
   return (
     <div className="page-shell">
+      <a
+        href="#inhoud"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg"
+      >
+        Naar de inhoud
+      </a>
       <Sidebar badges={badges} />
 
       {/* Mobiele drawer */}
@@ -183,7 +177,7 @@ export function AppShell({
               <Search className="size-4" />
             </button>
 
-            <ThemeToggle />
+            <ThemeMenu />
 
             {/* User-pill: zelfde ronding als de knoppen ernaast */}
             <DropdownMenu
@@ -207,7 +201,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 space-y-6 overflow-y-auto px-4 py-6 sm:px-5 lg:px-7">{children}</main>
+        <main id="inhoud" tabIndex={-1} className="outline-none flex-1 space-y-6 overflow-y-auto px-4 py-6 sm:px-5 lg:px-7">{children}</main>
       </div>
 
       <CommandPalette open={paletteOpen} onClose={closePalette} />

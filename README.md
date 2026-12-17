@@ -1,6 +1,6 @@
 # Cockpit Design Kit
 
-Generieke versie van de huisstijl achter **BOXR Cockpit** en **Homan Dashboard**: sidebar op een gekleurd canvas, zwevend contentpaneel, Geist + display-font, één accentkleur. Merk en functionaliteit vul je zelf in.
+Generieke huisstijl voor interne dashboards: sidebar op een gekleurd canvas, zwevend contentpaneel, Geist + display-font, één accentkleur. Merk en functionaliteit vul je zelf in.
 
 **Live demo:** https://cockpit-design-kit.vercel.app — in FC Twente-branding (fan-referentie, fictieve data; het clublogo is eigendom van FC Twente en zit alleen in de demo). Op de pagina *Stijlgids* kun je brandkleur, canvas en radius live wisselen om te zien wat er meebeweegt.
 
@@ -16,7 +16,7 @@ Lees eerst [`DESIGN.md`](DESIGN.md). Dat is het document dat de stijl beschrijft
 
 ## Inhoud
 
-De repo is zelf een draaiend Next.js 16-project. De kit zit in drie bestanden plus componenten; de rest is demo.
+De repo is zelf een draaiend Next.js 16-project. De kit zit in een paar bestanden plus componenten; de rest is demo.
 
 ```
 cockpit-design-kit/
@@ -24,6 +24,7 @@ cockpit-design-kit/
 ├── src/app/globals.css              ← KIT: tokens, light/dark, page-shell, page-panel, utilities
 ├── src/app/layout.tsx               ← KIT: fonts + thema-bootstrap
 ├── src/lib/nav.ts                   ← KIT: één navigatiebron voor sidebar én command palette
+├── src/lib/{theme,period,stored}.ts ← KIT: thema Auto/Licht/Donker, periodes, voorkeuren per browser
 ├── src/components/
 │   ├── app-shell.tsx                ← KIT: canvas + sidebar + paneel + header + drawer + ⌘K + user-menu
 │   ├── sidebar.tsx                  ← KIT: navigatie met secties, actieve pill, badges
@@ -33,6 +34,13 @@ cockpit-design-kit/
 │   ├── tabs.tsx                     ← KIT: Tabs + Segmented
 │   ├── toast.tsx                    ← KIT: toast() + <Toaster/>
 │   ├── kpi-card.tsx                 ← KIT: KPI-kaart
+│   ├── data-table.tsx               ← KIT: sorteerbare tabel, kaarten op mobiel
+│   ├── filter-bar.tsx               ← KIT: zoek-, periode- en keuzefilters in de URL + weergaven
+│   ├── page-tabs.tsx                ← KIT: tabs in de URL
+│   ├── confirm-dialog.tsx           ← KIT: useConfirm(), bevestigen met één await
+│   ├── sparkline.tsx                ← KIT: trendlijntje
+│   ├── skeleton.tsx                 ← KIT: laadtoestanden voor KPI's en tabel
+│   ├── orders-client.tsx            ← demo: tabs, filters, tabel en bevestiging samen
 │   ├── empty-state.tsx              ← KIT: "nog niets hier"
 │   ├── error-state.tsx              ← KIT: "dit ging mis"
 │   ├── mini-calendar.tsx            ← KIT: maandkalender / datumkiezer
@@ -65,7 +73,7 @@ Er zijn drie routes, van snel naar handmatig.
 git clone https://github.com/nickvelten/cockpit-design-kit mijn-cockpit
 cd mijn-cockpit
 npm install
-npm run strip-demo -- --name "Mijn Cockpit" --brand "#0021EF"
+npm run strip-demo -- --name "Mijn Cockpit" --brand "#4F46E5"
 ```
 
 Het script verwijdert de demo-pagina's, de brand-picker, de fictieve data en het FC Twente-logo, zet naam en brandkleur, en laat een lege startpagina achter. Daarna: logo op `public/logo-white.svg`, navigatie in `src/lib/nav.ts`, pagina's bouwen met `<AppShell>`.
@@ -87,7 +95,7 @@ Dat plaatst de componenten in `components/`, de navigatie in `lib/nav.ts` en de 
    npm i lucide-react tw-animate-css
    ```
 2. Vervang `src/app/globals.css` en `src/app/layout.tsx` door de versies uit deze kit.
-3. Kopieer `src/lib/nav.ts` en de KIT-componenten uit `src/components/`. Ze verwachten `@/lib/utils` met een `cn()`-helper (shadcn init maakt die aan).
+3. Kopieer `src/lib/{nav,theme,period,stored}.ts` en de KIT-componenten uit `src/components/`. Ze verwachten `@/lib/utils` met een `cn()`-helper (shadcn init maakt die aan).
 4. Zet je eigen logo in `public/` en verwijs ernaar in `sidebar.tsx` (er staat een generiek wit voorbeeld in `public/logo-white.svg`).
 5. Bouw een pagina:
    ```tsx
@@ -126,7 +134,7 @@ Alles daarbuiten is de stijl zelf. Laat dat zoveel mogelijk staan.
 
 ## Wat er bewust níet in zit
 
-Auth, i18n, notificaties, data-fetching en privacy-modus zitten in de echte cockpits maar zijn projectspecifiek. De hooks ervoor staan wel klaar: de command palette accepteert extra bronnen, `.privacy-blur` zit in de CSS, en `badges` op de sidebar.
+Auth, i18n, notificaties, data-fetching en privacy-modus zijn projectspecifiek. De hooks ervoor staan wel klaar: de command palette accepteert extra bronnen, `.privacy-blur` zit in de CSS, en `badges` op de sidebar.
 
 ## Doorontwikkelen
 

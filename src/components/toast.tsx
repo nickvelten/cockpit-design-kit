@@ -2,8 +2,8 @@
 
 // components/toast.tsx — meldingen rechtsonder
 // Gebruik: `toast("Opgeslagen")` of `toast("Mislukt", { tone: "error" })`.
-// Mount één keer `<Toaster />` in de shell. Geen externe library; in de
-// echte cockpits doet `sonner` hetzelfde.
+// Mount één keer `<Toaster />` in de shell. Geen externe library; `sonner`
+// doet hetzelfde als je meer nodig hebt.
 
 import { useSyncExternalStore } from "react";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";

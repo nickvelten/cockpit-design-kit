@@ -1,16 +1,23 @@
 "use client";
 
 // components/settings-client.tsx — instellingen met tabs links, content rechts
-// Zelfde opbouw als in de BOXR-cockpit: een smalle tab-kolom (220px) met
+// Een smalle tab-kolom (220px) met
 // icoon + label, rechts kaarten met rijen. Op mobiel staan de tabs boven de
 // content als horizontale, scrollbare rij. Alle data is fictief en lokaal.
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { Bell, ExternalLink, History, KeyRound, Plug, Plus, User, UsersRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Segmented } from "./tabs";
 import { toast } from "./toast";
-import { USERS } from "@/lib/dummy-data";
+import { THEME_OPTIONS, useTheme, type Theme } from "@/lib/theme";
+
+// VERVANG: eigen gebruikers.
+const USERS = [
+  { naam: "Sanne Bos", email: "sanne@voorbeeld.nl", rol: "Beheerder", actief: "2 min geleden" },
+  { naam: "Tom Wesselink", email: "tom@voorbeeld.nl", rol: "Commercie", actief: "1 uur geleden" },
+  { naam: "Femke Kuipers", email: "femke@voorbeeld.nl", rol: "Alleen lezen", actief: "Gisteren" },
+];
 
 type SectionId = "account" | "team" | "integrations" | "notifications" | "api-keys" | "audit";
 
@@ -137,33 +144,8 @@ const btnGhost = "h-9 rounded-lg px-4 text-sm font-medium text-muted-foreground 
 
 /* ─────── Account ─────── */
 
-type ThemeChoice = "light" | "dark" | "system";
-const THEME_KEY = "cockpit-theme";
-const themeListeners = new Set<() => void>();
-const subscribeTheme = (cb: () => void) => {
-  themeListeners.add(cb);
-  return () => themeListeners.delete(cb);
-};
-function readTheme(): ThemeChoice {
-  try {
-    const raw = localStorage.getItem(THEME_KEY);
-    if (raw === "dark" || raw === "light" || raw === "system") return raw;
-  } catch {}
-  return "system";
-}
-const serverTheme = (): ThemeChoice => "system";
-
 function AccountSection() {
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, serverTheme);
-  function setTheme(v: string) {
-    const next = v as ThemeChoice;
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {}
-    const dark = next === "dark" || (next === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.classList.toggle("dark", dark);
-    themeListeners.forEach((l) => l());
-  }
+  const [theme, setTheme] = useTheme();
 
   return (
     <>
@@ -220,16 +202,12 @@ function AccountSection() {
       <Card title="Voorkeuren" subtitle="Gelden alleen voor jou, in deze browser.">
         <Row
           label="Thema"
-          hint="Systeem volgt je besturingssysteem."
+          hint="Auto volgt live je apparaat."
           right={
             <Segmented
               value={theme}
-              onChange={setTheme}
-              options={[
-                { value: "light", label: "Licht" },
-                { value: "dark", label: "Donker" },
-                { value: "system", label: "Systeem" },
-              ]}
+              onChange={(v) => setTheme(v as Theme)}
+              options={THEME_OPTIONS}
             />
           }
         />

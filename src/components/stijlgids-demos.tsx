@@ -5,11 +5,13 @@
 
 import { useState } from "react";
 import { ChevronDown, Inbox, LogOut, RefreshCw, Settings, UserCog } from "lucide-react";
+import { useConfirm } from "./confirm-dialog";
 import { Dialog } from "./dialog";
 import { DropdownMenu } from "./dropdown-menu";
 import { EmptyState } from "./empty-state";
 import { ErrorState } from "./error-state";
 import { MiniCalendar } from "./mini-calendar";
+import { Sparkline } from "./sparkline";
 import { Segmented, Tabs } from "./tabs";
 import { toast } from "./toast";
 
@@ -43,6 +45,7 @@ export function StatesDemo() {
 }
 
 export function InteractiveDemo() {
+  const { confirm, confirmDialog } = useConfirm();
   const [tab, setTab] = useState("open");
   const [view, setView] = useState("lijst");
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -106,11 +109,28 @@ export function InteractiveDemo() {
             </button>
             <button
               type="button"
+              className={btnSecondary}
+              onClick={async () => {
+                if (await confirm({ title: "Rapport verwijderen?", description: "Dit kan niet ongedaan worden gemaakt.", danger: true })) toast("Rapport verwijderd", { tone: "info" });
+              }}
+            >
+              Bevestigen
+            </button>
+            <button
+              type="button"
               className="h-9 rounded-lg bg-red-50 px-4 text-sm font-medium text-red-700"
               onClick={() => toast("Opslaan mislukt, probeer het opnieuw", { tone: "error" })}
             >
               Fout-toast
             </button>
+          </div>
+        </div>
+
+        <div>
+          <div className="section-title">Sparkline</div>
+          <div className="mt-3 flex items-center gap-6">
+            <Sparkline values={[12, 14, 13, 17, 16, 21, 24]} label="Stijgende trend" className="text-brand" />
+            <Sparkline values={[24, 22, 23, 18, 19, 15, 14]} label="Dalende trend" className="text-muted-foreground" />
           </div>
         </div>
       </div>
@@ -125,6 +145,7 @@ export function InteractiveDemo() {
         </div>
       </div>
 
+      {confirmDialog}
       <Dialog
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}

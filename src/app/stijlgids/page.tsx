@@ -141,7 +141,7 @@ export default function StyleguidePage() {
         </div>
       </Block>
 
-      <Block title="Interactie" sub="Tabs, segmented control, dropdown, dialoog, toast en datumkiezer. Allemaal zonder library, in de tokens.">
+      <Block title="Interactie" sub="Tabs, segmented control, dropdown, dialoog, bevestiging, toast, sparkline en datumkiezer. Allemaal zonder library, in de tokens. De tabel met filterbalk staat op Fanshop-orders.">
         <InteractiveDemo />
       </Block>
 

@@ -18,7 +18,7 @@ const DEFAULTS: Brand = { brand: "#CA0216", radius: "0.875rem", canvas: "brand" 
 const COLORS: { label: string; value: string }[] = [
   { label: "FC Twente-rood", value: "#CA0216" },
   { label: "Indigo", value: "#4F46E5" },
-  { label: "Blauw", value: "#0021EF" },
+  { label: "Blauw", value: "#2563EB" },
   { label: "Groen", value: "#0F9D6E" },
   { label: "Oranje", value: "#F26522" },
   { label: "Paars", value: "#7C3AED" },

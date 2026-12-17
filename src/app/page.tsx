@@ -4,7 +4,7 @@ import { AppShell } from "@/components/app-shell";
 import { KpiCard } from "@/components/kpi-card";
 import { MatchCard } from "@/components/match-card";
 import { RevenueChart } from "@/components/revenue-chart";
-import { BADGES, KPIS, ORDERS, STATUS_STYLE, WEEKLY } from "@/lib/dummy-data";
+import { BADGES, KPIS, euro, orderDatum, ORDERS, STATUS_STYLE, WEEKLY } from "@/lib/dummy-data";
 
 const ICONS = { tickets: Ticket, seizoenkaarten: IdCard, fanshop: ShoppingBag, bezetting: Percent } as const;
 
@@ -32,6 +32,7 @@ export default function DashboardPage() {
             value={k.value}
             delta={k.delta}
             deltaTone={k.tone}
+            trend={k.trend}
             footer={k.footer}
             href={k.href}
           />
@@ -62,7 +63,7 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between p-5 pb-3">
           <div>
             <div className="section-title">Recente fanshop-orders</div>
-            <div className="text-sm text-muted-foreground">Laatste 24 uur</div>
+            <div className="text-sm text-muted-foreground">Nieuwste eerst</div>
           </div>
           <Link href="/orders" className="group inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
             Alle orders
@@ -75,14 +76,14 @@ export default function DashboardPage() {
               <div className="min-w-0">
                 <div className="truncate font-medium">{o.klant}</div>
                 <div className="font-mono text-xs text-muted-foreground">
-                  {o.id} · {o.datum}
+                  {o.id} · {orderDatum(o)}
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-3">
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[o.status].className}`}>
                   {STATUS_STYLE[o.status].label}
                 </span>
-                <span className="font-medium tabular-nums">{o.bedrag}</span>
+                <span className="font-medium tabular-nums">{euro(o.bedrag)}</span>
               </div>
             </li>
           ))}

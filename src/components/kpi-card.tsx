@@ -4,6 +4,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Sparkline } from "./sparkline";
 
 export function KpiCard({
   icon: Icon,
@@ -14,6 +15,7 @@ export function KpiCard({
   value,
   delta,
   deltaTone,
+  trend,
   footer,
   href,
 }: {
@@ -25,6 +27,8 @@ export function KpiCard({
   value: React.ReactNode;
   delta?: string;
   deltaTone?: "up" | "down" | "flat";
+  /** Laatste waarden, oud naar nieuw: tekent een sparkline. */
+  trend?: number[];
   footer?: string;
   href?: string;
 }) {
@@ -54,6 +58,7 @@ export function KpiCard({
             {delta} {deltaTone === "up" ? "↑" : deltaTone === "down" ? "↓" : ""}
           </span>
         )}
+        {trend && <Sparkline values={trend} className="ml-auto w-20 self-center text-brand" />}
       </div>
 
       {footer && href && (

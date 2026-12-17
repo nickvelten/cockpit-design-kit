@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type DropdownItem = {
@@ -15,6 +16,8 @@ export type DropdownItem = {
   onSelect?: () => void;
   tone?: "default" | "danger";
   separatorBefore?: boolean;
+  /** Keuzemenu: geeft aan of deze optie nu gekozen is. */
+  checked?: boolean;
 };
 
 export function DropdownMenu({
@@ -80,6 +83,7 @@ export function DropdownMenu({
               <>
                 {Icon && <Icon className="size-4 shrink-0 opacity-70" />}
                 <span className="flex-1 truncate">{item.label}</span>
+                {item.checked && <Check className="size-4 shrink-0 text-brand" />}
               </>
             );
             return (
@@ -92,7 +96,7 @@ export function DropdownMenu({
                 ) : (
                   <button
                     type="button"
-                    role="menuitem"
+                    {...(item.checked === undefined ? { role: "menuitem" } : { role: "menuitemradio", "aria-checked": item.checked })}
                     className={cls}
                     onClick={() => {
                       setOpen(false);

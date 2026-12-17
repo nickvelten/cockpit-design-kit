@@ -1,9 +1,9 @@
 ---
 name: Cockpit Shell
-description: Generiek dashboard-design (sidebar op gekleurd canvas, zwevend contentpaneel) zoals gebruikt in BOXR Cockpit en Homan Dashboard. Merk, kleuren en functionaliteit zijn vrij in te vullen.
+description: Generiek dashboard-design (sidebar op gekleurd canvas, zwevend contentpaneel). Merk, kleuren en functionaliteit zijn vrij in te vullen.
 stack: Next.js 16 (App Router) · React 19 · Tailwind CSS v4 · shadcn/ui · lucide-react · next/font
 colors:
-  brand: "#CA0216"                                        # VERVANG — de enige accentkleur (demo: FC Twente-rood; BOXR #0021EF, Homan #E21821)
+  brand: "#CA0216"                                        # VERVANG — de enige accentkleur (demo: FC Twente-rood)
   brand-soft: "color-mix(in oklch, var(--brand) 60%, white)"  # afgeleid: charts, secundaire fills
   brand-tint: "color-mix(in oklch, var(--brand) 9%, white)"   # afgeleid: badges, row-hover
   ink: "oklch(0.16 0.01 250)"           # primaire tekst + donkere sidebar-basis
@@ -17,9 +17,9 @@ typography:
   sans: "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif"
   mono: "Geist Mono, ui-monospace, monospace"
   display: "Archivo Black, system-ui, sans-serif"   # VERVANG door je eigen display-font
-  base-size: "16px"                                  # Homan gebruikt 16.5px voor oudere gebruikers
+  base-size: "16px"                                  # 16.5px leest prettiger voor oudere gebruikers
 rounded:
-  radius: "0.875rem"      # BOXR; Homan gebruikt 0.5rem — één knop, alles schaalt mee
+  radius: "0.875rem"      # rond; 0.5rem is strakker — één knop, alles schaalt mee
   panel: "18px / 22px"    # mobiel / desktop
   nav-item: "8px"
 layout:
@@ -32,7 +32,7 @@ layout:
 
 # Cockpit Shell — Design System
 
-Dit document beschrijft de **generieke stijl** achter BOXR Cockpit en Homan Dashboard: de sidebar, het zwevende contentpaneel, de fonts, de uitlijning en de componentregels. Het is bedoeld om zo over te nemen in een nieuw project, waarna je alleen nog **merk (logo, brandkleur, display-font)** en **functionaliteit (navigatie-items, pagina's)** invult.
+Dit document beschrijft de **generieke stijl** van de kit: de sidebar, het zwevende contentpaneel, de fonts, de uitlijning en de componentregels. Het is bedoeld om zo over te nemen in een nieuw project, waarna je alleen nog **merk (logo, brandkleur, display-font)** en **functionaliteit (navigatie-items, pagina's)** invult.
 
 Bijbehorende bestanden in deze map:
 
@@ -45,6 +45,11 @@ Bijbehorende bestanden in deze map:
 | `src/components/kpi-card.tsx` | KPI-kaart in de huisstijl. |
 | `src/components/command-palette.tsx` | ⌘K zoeken over `src/lib/nav.ts`. |
 | `src/components/dropdown-menu.tsx`, `dialog.tsx`, `tabs.tsx`, `toast.tsx` | Menu, dialoog, tabs/segmented, toasts. |
+| `src/components/data-table.tsx` | Sorteerbare tabel, kaarten op mobiel. |
+| `src/components/filter-bar.tsx`, `page-tabs.tsx` | Filters, opgeslagen weergaven en tabs in de URL. |
+| `src/components/confirm-dialog.tsx` | `await confirm({…})` in plaats van `window.confirm()`. |
+| `src/components/sparkline.tsx`, `skeleton.tsx` | Trendlijntje en laadtoestanden. |
+| `src/lib/theme.ts`, `period.ts`, `stored.ts` | Thema, periodes en voorkeuren per browser. |
 | `src/components/empty-state.tsx`, `error-state.tsx` | Lege en foutstaten. |
 | `src/components/mini-calendar.tsx` | Maandkalender / datumkiezer. |
 | `src/components/settings-client.tsx` | Instellingen: tabs links (220px), kaarten met rijen rechts. |
@@ -91,7 +96,7 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 ### 2.1 Canvas (`.page-shell`)
 - `display:flex; min-height:100dvh; position:relative`.
 - Achtergrond = drie lagen: (1) radiale lichtvlek linksboven `rgba(255,255,255,.12)`, (2) optioneel dot-grid `24px × 24px` met 1px puntjes `rgba(255,255,255,.10)`, (3) verticale gradient van de canvaskleur: iets lichter bovenaan → basis op 45% → duidelijk donkerder onderaan.
-- **Twee smaken**: brandkleur als canvas (BOXR: blauw) of donkere inkt als canvas (Homan: leisteen, met per portaal een andere tint). Kies er één. Bij een lichte of felle brandkleur werkt de inkt-variant beter.
+- **Twee smaken**: brandkleur als canvas (bv. blauw) of donkere inkt als canvas (bv. leisteen, eventueel met per portaal een andere tint). Kies er één. Bij een lichte of felle brandkleur werkt de inkt-variant beter.
 - Dark mode: canvas wordt near-black met een vleug brand in de dot-grid.
 
 ### 2.2 Sidebar (`<aside>`)
@@ -99,9 +104,9 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 - Verborgen onder 1024px; dan een drawer `w-[min(18rem,80vw)]` met eigen gradient-achtergrond, backdrop `bg-black/50 backdrop-blur-sm`, sluit op Escape en bij navigatie, body-scroll lock, focus terug naar hamburger.
 - **Logo-blok**: `px-5 pt-6 pb-5`, logo in wit, hoogte ±24px, links uitgelijnd.
 - **Nav**: `flex-1 px-3 pb-3 space-y-4 overflow-y-auto`.
-- **Sectiekop**: `px-3 pt-2 pb-1`, 12px, `font-semibold uppercase tracking-[0.1em]`, `text-white/70`, in de display-font (BOXR: italic). Homan zonder italic.
+- **Sectiekop**: `px-3 pt-2 pb-1`, 12px, `font-semibold uppercase tracking-[0.1em]`, `text-white/70`, in de display-font, italic. De kop is een knop die de sectie in- en uitklapt; ingeklapt blijft de actieve pagina zichtbaar. Keuze onthouden in `localStorage`.
 - **Nav-rij**: `flex items-center gap-3 rounded-[8px] px-3 py-2 text-sm font-medium transition-colors`, icoon 15–18px.
-  - actief: `bg-white text-[brand]`, icoon in brand (Homan: `bg-card text-ink` + `shadow-[0_2px_10px_rgba(0,0,0,.22)]`, icoon in brand).
+  - actief: `bg-white text-[brand]`, icoon in brand (rustiger variant: `bg-card text-ink` met icoon in brand).
   - inactief: `text-white/70 hover:bg-white/10 hover:text-white`; icoon `text-white/60`, op hover wit.
   - uitgeschakeld / binnenkort: `text-white/50 cursor-default`, label "Binnenkort" verschijnt alleen op hover (9px uppercase).
   - badge: pill `h-5 min-w-[20px] rounded-full text-[10px] font-bold tabular-nums`, wit met brand-tekst; op actieve rij omgekeerd.
@@ -120,7 +125,7 @@ Wat het **niet** is: geen glassmorphism, geen gradient-tekst, geen icon-card-gri
 ### 2.4 Header (in het paneel)
 - `h-[68px] shrink-0 flex items-center justify-between gap-4 px-5 lg:px-7`.
 - Links: hamburger (alleen <1024px, `h-9 w-9 rounded-lg`), dan breadcrumb: `<appnaam muted>` › `<paginatitel font-semibold>`, optioneel een badge `rounded-full bg-brand-tint text-brand text-[11px]`.
-- Rechts, `gap-2`, **alles 40px hoog en volledig rond**: theme-toggle en andere icoonknoppen `h-10 w-10 rounded-full border bg-card`, **zoekpill** (`h-10 pl-4 pr-2 rounded-full bg-card border text-muted-foreground`, met `<kbd>⌘K</kbd>` rechts, opent de command palette), **user-pill** `h-10 rounded-full border bg-card pl-1 pr-2.5` met ronde initialen-avatar in brand, naam en chevron; opent een dropdown met Profiel, Instellingen, Uitloggen.
+- Rechts, `gap-2`, **alles 40px hoog en volledig rond**: themakeuze (Auto / Licht / Donker) en andere icoonknoppen `h-10 w-10 rounded-full border bg-card`, **zoekpill** (`h-10 pl-4 pr-2 rounded-full bg-card border text-muted-foreground`, met `<kbd>⌘K</kbd>` rechts, opent de command palette), **user-pill** `h-10 rounded-full border bg-card pl-1 pr-2.5` met ronde initialen-avatar in brand, naam en chevron; opent een dropdown met Profiel, Instellingen, Uitloggen.
 
 ### 2.5 Main
 - `px-5 lg:px-7 py-6 flex-1 space-y-6 overflow-y-auto`.
@@ -135,7 +140,7 @@ Regels, niet alleen waarden:
 
 1. **Eén accentkleur.** `--brand` is de enige verzadigde kleur. Gebruik op ≤10% van een scherm: primaire knop, actieve nav, focus-ring, eerste chart-serie, row-hover-streep, accentstrip.
 2. **Twee afgeleiden**: `--brand-soft` (zachtere stap, zelfde hue, voor tweede chart-serie) en `--brand-tint` (95% licht, voor badge-achtergronden en hover-wash).
-3. **Neutralen zijn koel en getint naar de brand-hue.** Ink, canvas, panel, border, muted: allemaal met een klein beetje chroma in dezelfde hue als brand (BOXR: hue 250/264, Homan: hue 60 warm omdat het merk warm is).
+3. **Neutralen zijn koel en getint naar de brand-hue.** Ink, canvas, panel, border, muted: allemaal met een klein beetje chroma in dezelfde hue als brand (koel merk: hue 250/264, warm merk: hue 60).
 4. **Status-kleuren** (succes/waarschuwing/fout) altijd als getinte achtergrond + gekleurde tekst, nooit als massief vlak. In dark mode automatisch getemperd via de `.dark .bg-*-50` overrides in `globals.css`.
 5. **Dark mode** = near-black, niet donkergrijs-blauw: background `oklch(0.16 0 0)`, card `oklch(0.21 0 0)`, borders `white/10`. Brand blijft dezelfde kleur en wordt het accent op zwart.
 
@@ -149,7 +154,7 @@ Zo vervang je de brand: pas `--brand` aan in `:root`. Soft, tint, het canvas-gra
 |---|---|---|
 | Body | Geist (sans) | 14px (`text-sm`) is de werkgrootte in tabellen en kaarten; 16px basis. |
 | Cijfers | Geist Mono of sans met `tabular-nums` | Overal waar getallen in kolommen staan. `.tabular-nums` blurt in privacy-modus. |
-| Paginatitel `.page-title` | Display-font (Archivo Black) | `clamp(1.875rem, 2.6vw, 2.625rem)`, `line-height .95`, `letter-spacing -0.04em`. BOXR: italic + uppercase. Homan: normaal, `clamp(1.6rem, 2.4vw, 2.25rem)`. |
+| Paginatitel `.page-title` | Display-font (Archivo Black) | `clamp(1.875rem, 2.6vw, 2.625rem)`, `line-height .95`, `letter-spacing -0.04em`. Standaard italic + uppercase. Rustiger: normaal, `clamp(1.6rem, 2.4vw, 2.25rem)`. |
 | Kaart- en sectietitel `.section-title` | Sans | `text-sm font-semibold tracking -0.01em`, daaronder eventueel een sublabel in `text-sm text-muted-foreground`. Géén display-font, géén uppercase: die zijn voor `.page-title` en de sidebar-labels. |
 | Eyebrow `.eyebrow` | Sans | `11px font-semibold uppercase tracking .08em muted`, voor een groepje binnen een kaart. |
 | Sidebar-sectielabel `.nav-section-label` | Display-font | `12px font-semibold uppercase tracking .1em italic text-white/70`. |
@@ -163,7 +168,7 @@ Fonts laden via `next/font/google` met CSS-variabelen (`--font-geist-sans`, `--f
 
 ## 5. Vorm, ruimte, beweging
 
-- **Radius**: één `--radius` (BOXR `0.875rem`, Homan `0.5rem`) met vaste verhoudingen: sm ×0.6, md ×0.8, lg ×1, xl ×1.4, 2xl ×1.8. Kaarten `rounded-xl`, knoppen `rounded-lg`/`rounded-full`, nav-items 8px.
+- **Radius**: één `--radius` (`0.875rem` rond, `0.5rem` strak) met vaste verhoudingen: sm ×0.6, md ×0.8, lg ×1, xl ×1.4, 2xl ×1.8. Kaarten `rounded-xl`, knoppen `rounded-lg`/`rounded-full`, nav-items 8px.
 - **Borders boven schaduwen**: kaarten hebben `border border-border` en géén schaduw; alleen het paneel en de actieve nav-pill hebben schaduw.
 - **Hover**: kaart `hover:border-foreground/20`; rij `.row-hover` krijgt `brand-tint` (60%) + `inset 3px 0 0 brand`. Knoppen 1px "press", geen bounce.
 - **Focus**: `outline: 2px solid var(--brand); outline-offset: 2px`.
@@ -182,6 +187,14 @@ Fonts laden via `next/font/google` met CSS-variabelen (`--font-geist-sans`, `--f
 **Status-pill** — `text-xs font-semibold px-2 py-0.5 rounded-full` met `bg-emerald-50 text-emerald-700` enz.; dark-mode wordt automatisch gecorrigeerd.
 
 **Tabel** — koppen `text-xs uppercase tracking-wide text-muted-foreground`, rijen `text-sm`, cijferkolommen rechts uitgelijnd + `tabular-nums`, rijen met `.row-hover`.
+
+**DataTable** — bovenstaande opmaak plus sorteren op kolomkop (getallen eerst hoog, tekst eerst A; lege waarden altijd onderaan). Onder 640px wordt elke rij een kaart: eerste kolom is de kop, kolommen met `detail` zitten achter "Meer".
+
+**Filterbalk en PageTabs** — alles wat een weergave bepaalt staat in de URL (`?tab=`, `?periode=`, `?q=`), zodat een link precies dat scherm deelt. De standaardwaarde staat níet in de URL. Een actief filter krijgt `brand-tint`. "Weergaven" bewaart een combinatie onder een naam.
+
+**Bevestigen** — alleen bij acties die je niet kunt terugdraaien. Titel is een vraag, de knop noemt de actie ("Order annuleren", niet "OK"), focus begint op de veilige keuze.
+
+**Sparkline** — richting, geen waarden: `h-7`, lijn 1.75px, vlak 10%. Altijd naast het getal, nooit in plaats daarvan.
 
 **Skeleton** — `.skeleton` shimmer; laad-frames tonen de echte sidebar en header-vorm zodat niets springt.
 

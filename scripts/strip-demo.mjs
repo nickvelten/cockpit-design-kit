@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/strip-demo.mjs — maak van de demo een lege starter
 //
-//   npm run strip-demo -- --name "Mijn Cockpit" --brand "#0021EF"
+//   npm run strip-demo -- --name "Mijn Cockpit" --brand "#4F46E5"
 //
 // Verwijdert de demo-pagina's, de brand-picker, de dummy-data en het
 // FC Twente-logo. Zet naam en brandkleur. Laat de kit zelf (globals.css,
@@ -18,7 +18,7 @@ const args = Object.fromEntries(
   }, []),
 );
 const NAME = args.name ?? "Cockpit";
-const BRAND = args.brand ?? "#0021EF";
+const BRAND = args.brand ?? "#4F46E5";
 const root = resolve(process.cwd());
 const p = (...s) => resolve(root, ...s);
 
@@ -44,7 +44,7 @@ console.log(`Starter maken: "${NAME}" met brandkleur ${BRAND}\n`);
 
 // 1. Demo weg
 for (const d of ["orders", "doelstellingen", "users", "sales", "settings", "stijlgids", "login"]) remove(`src/app/${d}`);
-for (const f of ["brand-picker.tsx", "match-card.tsx", "revenue-chart.tsx", "stijlgids-demos.tsx", "settings-client.tsx"]) remove(`src/components/${f}`);
+for (const f of ["brand-picker.tsx", "match-card.tsx", "revenue-chart.tsx", "orders-client.tsx", "stijlgids-demos.tsx", "settings-client.tsx"]) remove(`src/components/${f}`);
 remove("src/lib/dummy-data.ts");
 remove("public/fctwente-logo.svg");
 remove("public/r");
